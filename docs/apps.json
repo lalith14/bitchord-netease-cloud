@@ -1,0 +1,129 @@
+{
+  "subtitle": "BitChord releases for iPhone and iPad",
+  "name": "BitChord",
+  "identifier": "com.music.bitchord.source",
+  "sourceVersion": 2,
+  "sourceURL": "https://bitchord-ios.vercel.app/apps.json",
+  "website": "https://bitchord-ios.vercel.app/",
+  "iconURL": "https://bitchord-ios.vercel.app/assets/bitchord-icon-192.png",
+  "apps": [
+    {
+      "name": "BitChord",
+      "bundleIdentifier": "com.music.bitchord",
+      "developerName": "Karthik (K007-K)",
+      "subtitle": "Open-source YouTube Music client",
+      "localizedDescription": "Listen on iPhone and iPad with synced lyrics, offline downloads and Listen Together rooms. Import local tracks from Files or connect to your SMB and WebDAV music libraries.",
+      "iconURL": "https://bitchord-ios.vercel.app/assets/bitchord-icon-192.png",
+      "version": "1.8.1",
+      "versionDate": "2026-12-26T08:46:04Z",
+      "versionDescription": "Improved gapless playback, quality upgrades, language matching, AirPlay audio routing and Karaoke memory use. Adds Music Haptics on supported iPhones with iOS 18 or later. Fixes Downloads selection, backup import and profile sign-in.",
+      "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.8.1/BitChord-v1.8.1.ipa",
+      "size": 63550725,
+      "sha256": "a6f60d0f137c1c0b8d98b339ae4b9963588050fabd2cf745157ad2d5f913888f",
+      "minOSVersion": "17.0",
+      "versions": [
+        {
+          "version": "1.8.1",
+          "buildVersion": "26",
+          "date": "2026-12-26T08:46:04Z",
+          "localizedDescription": "Improved gapless playback, quality upgrades, language matching, AirPlay audio routing and Karaoke memory use. Adds Music Haptics on supported iPhones with iOS 18 or later. Fixes Downloads selection, backup import and profile sign-in.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.8.1/BitChord-v1.8.1.ipa",
+          "size": 63550725,
+          "sha256": "a6f60d0f137c1c0b8d98b339ae4b9963588050fabd2cf745157ad2d5f913888f",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.8.0",
+          "buildVersion": "25",
+          "date": "2026-12-23T15:15:19Z",
+          "localizedDescription": "Mix vocals and instruments with optional on-device Karaoke, follow background vocals and syllable timing, and read lyrics in local MP3s. This update also adds hardware keyboard shortcuts, portrait cover cropping and optional add-on URL renewal, and fixes right-to-left player controls.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.8.0/BitChord-v1.8.0.ipa",
+          "size": 63364583,
+          "sha256": "7e33545ef46be39eccc8cb5dcceca31dd297ba593c2477ed634c6df5d04d091a",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.7.1",
+          "buildVersion": "24",
+          "date": "2026-12-22T10:02:47Z",
+          "localizedDescription": "Spotify downloads wait for matching and can retry older failed entries. This update also improves player stability, handles temporary YouTube download failures and explains when an add-on cannot connect.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.7.1/BitChord-v1.7.1.ipa",
+          "size": 54538331,
+          "sha256": "985ebf3e9fcf59a37e3ce5795fcecb79738eb356f51c9664d009f8d01a316794",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.7.0",
+          "buildVersion": "23",
+          "date": "2026-12-21T06:14:36Z",
+          "localizedDescription": "Try Pure Audio Mode, customize glass controls and schedule playlist downloads or Google Drive backups. This update tightens the video player layout and fixes a source of clicking during Automix transitions.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.7.0/BitChord-v1.7.0.ipa",
+          "size": 54487180,
+          "sha256": "5b5aa37933b9a481f3af7a82af44c4238db4ead3adc614bce7c1bbdada2c11c1",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.6.0",
+          "buildVersion": "22",
+          "date": "2026-12-19T17:38:31Z",
+          "localizedDescription": "Get song suggestions for playlists you own or import. Choose Auto, Opus or AAC for new YouTube downloads. Adjust lyrics earlier or later in 0.1-second steps. This update also improves search, crossfades, large playlists and Files imports.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.6.0/BitChord-v1.6.0.ipa",
+          "size": 54302615,
+          "sha256": "4ce85cca23496f4a626a9bc9125b62be1177f257869f205c16ae9c0b574770ba",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.5.0",
+          "buildVersion": "21",
+          "date": "2026-12-17T18:13:47Z",
+          "localizedDescription": "Reorder Home, filter by category and revisit music with Speed dial. Control playback from the redesigned queue, choose a player theme and save available Canvas animations offline. This update also improves duet lyrics and Spotify imports and adds four languages.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.5.0/BitChord-v1.5.0.ipa",
+          "size": 54079142,
+          "sha256": "2ec7b49011dbdb9cf274a2bce55fa371090fb64877807ebdb5cdacbe13ed6678",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.4.0",
+          "buildVersion": "20",
+          "date": "2026-12-16T07:31:15Z",
+          "localizedDescription": "Enjoy full-screen Lock Screen artwork on supported iPhones. Organize local playlists, save multiple downloads to Files and import Spotify playlists. Connect BetterLyrics to use SpicyLyrics without an API key.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.4.0/BitChord-v1.4.0.ipa",
+          "size": 53206520,
+          "sha256": "f8eba3cd131d707a4d8a8beaa71fac6eb269c1178d6e05be4388418b878d28ec",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.3.6",
+          "buildVersion": "19",
+          "date": "2026-12-14T08:13:46Z",
+          "localizedDescription": "Choose Opus or AAC, enable higher-quality YouTube Premium streams, and add SpicyLyrics with your own API key. This update also improves Spotify Canvas and animated covers, adds playback speed and sleep timer controls, and brings playlist editing, a redesigned Cached songs folder and new iPad layouts.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.3.6/BitChord-v1.3.6.ipa",
+          "size": 52010589,
+          "sha256": "24089f688a2fffb100d7674493968e9331d6c8d0a8083b7a7be414327c8cc6d3",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "1.3.5",
+          "buildVersion": "18",
+          "date": "2026-12-12T19:07:49Z",
+          "localizedDescription": "Improved Home Screen and Lock Screen widgets for third-party signing apps. Explicit badges now fit beside short song titles and appear in Live Activities and the Dynamic Island.",
+          "downloadURL": "https://github.com/K007-K/BitChord/releases/download/v1.3.5/BitChord-v1.3.5.ipa",
+          "size": 51276578,
+          "sha256": "ed3919a823f82c5f3aadfa6332c06fccb05b88a056c99f6e32569b2845c0585e",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "BitChord saves your Replay poster to Photos.",
+          "NSAppleMusicUsageDescription": "BitChord plays music from your library.",
+          "NSLocalNetworkUsageDescription": "BitChord connects to SMB and WebDAV servers and Listen Together parties on your local network."
+        }
+      }
+    }
+  ],
+  "news": []
+}

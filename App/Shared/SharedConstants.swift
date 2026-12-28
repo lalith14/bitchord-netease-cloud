@@ -1,0 +1,183 @@
+// Shared constants and dynamic App Group resolution across the app and extensions (AltStore/SideStore, LC+SideStore, and mobileprovision fallback).
+
+import Foundation
+
+/// Code compiled into the app, the widget extension and the Share Extension.
+enum SharedConstants {
+    /// Default Xcode / TrollStore App Group identifier.
+    static let defaultAppGroup = "group.com.music.bitchord.netease"
+    private static let baseBundleIdentifier = "com.music.bitchord.netease"
+
+    /// Containing host `.app` bundle (resolves two levels up from `.appex` extensions).
+    static var hostAppBundle: Bundle {
+        let main = Bundle.main
+        guard main.bundleURL.pathExtension == "appex" else { return main }
+        let appURL = main.bundleURL.deletingLastPathComponent().deletingLastPathComponent()
+        return Bundle(url: appURL) ?? main
+    }
+
+    private static var widgetExtensionBundle: Bundle? {
+        guard let pluginsURL = hostAppBundle.builtInPlugInsURL else { return nil }
+        let exactURL = pluginsURL.appending(path: "BitChordWidgetExtension.appex", directoryHint: .isDirectory)
+        if let bundle = Bundle(url: exactURL) {
+            return bundle
+        }
+        guard let entries = try? FileManager.default.contentsOfDirectory(
+            at: pluginsURL,
+            includingPropertiesForKeys: nil
+        ) else {
+            return nil
+        }
+        for url in entries where url.pathExtension == "appex" && url.lastPathComponent.localizedCaseInsensitiveContains("widget") {
+            if let bundle = Bundle(url: url) { return bundle }
+        }
+        return nil
+    }
+
+    /// Candidate App Group IDs in priority order: `ALTAppGroups`, `embedded.mobileprovision`, derived bundle/team IDs, then `defaultAppGroup`.
+    static var candidateAppGroups: [String] {
+        var candidates: [String] = []
+        let bundles = uniqueBundles([Bundle.main, hostAppBundle, widgetExtensionBundle].compactMap { $0 })
+
+        // 1. Explicit AltStore / SideStore ALTAppGroups overrides from Info.plist.
+        for bundle in bundles {
+            if let altGroups = bundle.object(forInfoDictionaryKey: "ALTAppGroups") as? [String] {
+                for group in altGroups {
+                    appendUnique(group, to: &candidates)
+                }
+            }
+        }
+
+        // 2. Provisioned App Groups extracted from embedded.mobileprovision (shared app+widget intersection first).
+        let mainProvision = provisioningMetadata(for: Bundle.main)
+        let hostProvision = Bundle.main.bundleURL == hostAppBundle.bundleURL
+            ? mainProvision
+            : provisioningMetadata(for: hostAppBundle)
+        let widgetProvision = widgetExtensionBundle.map(provisioningMetadata(for:))
+
+        let commonGroups: [String]
+        if let widgetGroups = widgetProvision?.applicationGroups, !widgetGroups.isEmpty {
+            let widgetSet = Set(widgetGroups)
+            commonGroups = hostProvision.applicationGroups.filter { widgetSet.contains($0) }
+        } else {
+            commonGroups = hostProvision.applicationGroups
+        }
+
+        // Prefer BitChord-scoped provisioned groups before any shared host/LiveContainer group.
+        for group in commonGroups where isBitChordGroup(group) {
+            appendUnique(group, to: &candidates)
+        }
+        for group in hostProvision.applicationGroups + mainProvision.applicationGroups where isBitChordGroup(group) {
+            appendUnique(group, to: &candidates)
+        }
+
+        // 3. Derived candidates when a signer omits ALTAppGroups (e.g., LC+SideStore / Sideloadly).
+        if let hostID = hostAppBundle.bundleIdentifier, !hostID.isEmpty, hostID != baseBundleIdentifier {
+            appendUnique("group.\(hostID)", to: &candidates)
+        }
+        let teamIDs = (hostProvision.teamIdentifiers + mainProvision.teamIdentifiers + (widgetProvision?.teamIdentifiers ?? []))
+        for teamID in teamIDs where !teamID.isEmpty {
+            appendUnique("\(defaultAppGroup).\(teamID)", to: &candidates)
+        }
+
+        // 4. Remaining provisioned groups (shared intersection first, then individual bundle entitlements).
+        for group in commonGroups {
+            appendUnique(group, to: &candidates)
+        }
+        for group in hostProvision.applicationGroups + mainProvision.applicationGroups + (widgetProvision?.applicationGroups ?? []) {
+            appendUnique(group, to: &candidates)
+        }
+
+        // 5. Default Xcode / TrollStore App Group fallback.
+        appendUnique(defaultAppGroup, to: &candidates)
+        return candidates
+    }
+
+    /// Active App Group shared by the app and its extensions (the now-playing snapshot, the share inbox).
+    /// Resolves `ALTAppGroups`, signed `embedded.mobileprovision` entitlements, and `group.<bundleID>` dynamically, falling back to `defaultAppGroup`.
+    static let appGroup: String = resolveAppGroup()
+
+    /// True when the active App Group container and shared UserDefaults are accessible at runtime.
+    static var isAppGroupAvailable: Bool {
+        isContainerAccessible(for: appGroup)
+    }
+
+    private struct ProvisioningMetadata {
+        var applicationGroups: [String] = []
+        var teamIdentifiers: [String] = []
+    }
+
+    private static func isContainerAccessible(for group: String) -> Bool {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) != nil &&
+        UserDefaults(suiteName: group) != nil
+    }
+
+    private static func resolveAppGroup() -> String {
+        for group in candidateAppGroups {
+            if isContainerAccessible(for: group) {
+                return group
+            }
+        }
+        return candidateAppGroups.first ?? defaultAppGroup
+    }
+
+    private static func appendUnique(_ group: String, to list: inout [String]) {
+        let trimmed = group.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !list.contains(trimmed) else { return }
+        list.append(trimmed)
+    }
+
+    private static func isBitChordGroup(_ group: String) -> Bool {
+        group == defaultAppGroup || group.localizedCaseInsensitiveContains("bitchord")
+    }
+
+    private static func uniqueBundles(_ bundles: [Bundle]) -> [Bundle] {
+        var seen: Set<URL> = []
+        var unique: [Bundle] = []
+        for bundle in bundles where seen.insert(bundle.bundleURL).inserted {
+            unique.append(bundle)
+        }
+        return unique
+    }
+
+    private static func provisioningMetadata(for bundle: Bundle) -> ProvisioningMetadata {
+        guard let url = bundle.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url) else {
+            return ProvisioningMetadata()
+        }
+        let startTag = Data("<plist".utf8)
+        let endTag = Data("</plist>".utf8)
+        guard let startRange = data.range(of: startTag),
+              let endRange = data.range(of: endTag, in: startRange.lowerBound..<data.endIndex) else {
+            return ProvisioningMetadata()
+        }
+        let plistData = data[startRange.lowerBound..<endRange.upperBound]
+        guard let plist = try? PropertyListSerialization.propertyList(
+            from: plistData,
+            options: [],
+            format: nil
+        ) as? [String: Any] else {
+            return ProvisioningMetadata()
+        }
+        let entitlements = plist["Entitlements"] as? [String: Any]
+        let groups = entitlements?["com.apple.security.application-groups"] as? [String] ?? []
+        let teams = (plist["TeamIdentifier"] as? [String] ?? []) +
+            (plist["ApplicationIdentifierPrefix"] as? [String] ?? [])
+        return ProvisioningMetadata(applicationGroups: groups, teamIdentifiers: teams)
+    }
+
+    /// The app's own URL scheme (`CFBundleURLSchemes` in BitChord-Info.plist).
+    /// Its own, so a link meant for this app doesn't open the original BitChord beside it.
+    static let urlScheme = "bitchordn"
+
+    /// Opens the full player: the widget's tap target (Android's `PlayerDeepLink.EXTRA_OPEN_PLAYER`).
+    static let openPlayerURL = URL(string: "bitchordn://player")!
+
+    /// Opens the native Audio Output sheet (AirPods, AirPlay, speaker, pipeline) from widget buttons.
+    static let audioOutputURL = URL(string: "bitchordn://audio-output")!
+
+    /// The class the app registers under this Objective-C name to serve the widget's buttons and
+    /// Siri. Looked up at run time because the widget and Share Extension are compiled from the same
+    /// Shared sources but don't contain it (see ``SystemIntentBridge``).
+    static let intentHandlerClassName = "BitChordSystemIntentHandler"
+}

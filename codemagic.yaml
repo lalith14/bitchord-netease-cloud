@@ -1,0 +1,48 @@
+# The backup builder for the sideload IPA (free personal plan: Mac mini M2, 500 macOS minutes a
+# month). GitHub's free Macs come first: when a "Build IPA" run fails twice for want of a Mac, the
+# "Codemagic fallback" workflow creates a branch codemagic/<sha7>-run<run id> at that commit, and a
+# push to any codemagic/ branch starts this build. Same script as the GitHub workflow. It can also
+# be started by hand ("Start new build", any branch, the "BitChord IPA" workflow). The IPA is always
+# under the build's Artifacts.
+#
+# Publishing to the Feather source: once a GitHub token is saved in Codemagic (Environment variables,
+# group "github", name GITHUB_TOKEN, Secure; never in this repository), listed under environment
+# below, the last step hands the IPA to GitHub as a temporary "codemagic-…" pre-release
+# and starts "Publish IPA for Feather", which makes the real release, updates source.json and
+# deletes the temporary one. Without the token that step says so and stops; the build still passes.
+workflows:
+  bitchord-ipa:
+    name: BitChord IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: 27.1   # the version build-ipa.yml picks first, so both builders use the same one
+      groups:
+        - github   # GITHUB_TOKEN, saved in Codemagic by the owner (never in this repository)
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: 'codemagic/*'
+          include: true
+          source: true
+      cancel_previous_builds: true
+    cache:
+      cache_paths:
+        - .derived-release/SourcePackages
+    scripts:
+      - name: Show tools
+        script: |
+          echo "Codemagic build of $(git rev-parse --short HEAD) on branch ${CM_BRANCH:-?}"
+          xcode-select -p
+          xcodebuild -version
+          sysctl -n hw.ncpu
+      - name: Build and verify the IPA
+        script: |
+          export DEVELOPER_DIR="$(xcode-select -p)"
+          JOBS=$(sysctl -n hw.ncpu) scripts/make-ipa.sh
+          ls -l build/*.ipa
+      - name: Hand the IPA to GitHub for the Feather source
+        script: scripts/codemagic-handoff.sh
+    artifacts:
+      - build/*.ipa

@@ -1,0 +1,194 @@
+import SwiftUI
+import UIKit
+import WidgetKit
+
+extension AppDelegate {
+    /// Process start: serve a share the Share Extension couldn't open the app for, whenever the
+    /// app next comes to the front.
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        MainActor.assumeIsolated {
+            OfflineSyncController.registerBackgroundSync()
+            DriveBackupManager.registerBackgroundSync()
+            SharedLinkInbox.shared.start()
+            WidgetLanguageMirror.shared.start()
+            #if DEBUG
+            SystemGalleryPresenter.shared.startIfRequested()
+            #endif
+        }
+        return true
+    }
+}
+
+/// Serves ``SharedLinkHandoff``'s waiting link through the app's own link handling.
+@MainActor
+final class SharedLinkInbox {
+    static let shared = SharedLinkInbox()
+    private var observer: NSObjectProtocol?
+
+    func start() {
+        guard observer == nil else { return }
+        observer = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { _ = SharedLinkInbox.shared.drain() }
+        }
+    }
+
+    /// Opens the waiting share, if any. Returns whether one was served.
+    @discardableResult
+    func drain(defaults: UserDefaults? = SharedLinkHandoff.sharedDefaults, model: AppModel? = nil) -> Bool {
+        // Built here if the window's hasn't been yet, the way a widget button or Siri would.
+        guard let model = model ?? SystemAppAccess.model(), let url = SharedLinkHandoff.take(from: defaults) else { return false }
+        model.open(url)
+        return true
+    }
+}
+
+/// Copies the in-app language into the App Group so the widget follows it (the widget process
+/// can't read the app's own defaults), and redraws the widgets when it changes.
+@MainActor
+final class WidgetLanguageMirror {
+    static let shared = WidgetLanguageMirror()
+    private var observer: NSObjectProtocol?
+
+    func start() {
+        guard observer == nil else { return }
+        sync()
+        // Posted in this process whenever its standard defaults change (LanguageBundle writes there).
+        observer = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { _ = WidgetLanguageMirror.shared.sync() }
+        }
+    }
+
+    /// Writes the app's language to `group` when it differs; returns whether it did.
+    @discardableResult
+    func sync(from app: UserDefaults = .standard, to group: UserDefaults? = NowPlayingSnapshot.sharedDefaults, reload: Bool = true) -> Bool {
+        guard let group else { return false }
+        let key = SharedStrings.languageOverrideKey
+        let code = app.string(forKey: key)
+        guard group.string(forKey: key) != code else { return false }
+        group.set(code, forKey: key)
+        if reload { WidgetCenter.shared.reloadAllTimelines() }
+        return true
+    }
+}
+
+#if DEBUG
+/// `-systemGallery` (debug builds): lays the Home Screen widgets out over the app in every state,
+/// for screenshots — the simulator can't be scripted to place a widget.
+@MainActor
+final class SystemGalleryPresenter {
+    static let shared = SystemGalleryPresenter()
+    private var window: UIWindow?
+    private var observer: NSObjectProtocol?
+
+    func startIfRequested() {
+        guard ProcessInfo.processInfo.arguments.contains("-systemGallery") else { return }
+        observer = NotificationCenter.default.addObserver(forName: UIScene.didActivateNotification, object: nil, queue: .main) { note in
+            MainActor.assumeIsolated {
+                guard let scene = note.object as? UIWindowScene else { return }
+                SystemGalleryPresenter.shared.present(on: scene)
+            }
+        }
+        // The window scene may already be active by the time the observer is in place.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            MainActor.assumeIsolated {
+                let scene = UIApplication.shared.connectedScenes
+                    .compactMap { $0 as? UIWindowScene }
+                    .first { $0.activationState == .foregroundActive }
+                if let scene { SystemGalleryPresenter.shared.present(on: scene) }
+            }
+        }
+    }
+
+    private func present(on scene: UIWindowScene) {
+        guard window == nil else { return }
+        let window = UIWindow(windowScene: scene)
+        window.windowLevel = .alert + 1
+        window.rootViewController = UIHostingController(rootView: SystemWidgetGallery())
+        window.makeKeyAndVisible()
+        self.window = window
+    }
+}
+#endif
+
+#if DEBUG
+/// Every widget, with and without a track, as the Home Screen would draw them (the debug gallery,
+/// and the render tests). Demo data: debug builds only, so it never compiles into Release — the
+/// render tests in BitChordTests/System build in Debug, so they still see it.
+struct SystemWidgetGallery: View {
+    var snapshot: NowPlayingSnapshot? = SystemWidgetGallery.sampleSnapshot
+    var art: WidgetArt? = SystemWidgetGallery.sampleArt
+
+    static var sampleSnapshot: NowPlayingSnapshot {
+        NowPlayingSnapshot(videoId: "5NV6Rdv1a3I", title: "Get Lucky", artist: "Daft Punk, Pharrell Williams", albumName: "Random Access Memories",
+                           isPlaying: true, isLiked: true, shuffleEnabled: true, repeatMode: "OFF", hasNext: true, hasPrevious: false,
+                           positionMs: 88_000, durationMs: 248_000, updatedAt: Date())
+    }
+
+    /// Studio-styled fallback cover art (uses the shared sample cover generator).
+    static var sampleArt: WidgetArt? {
+        WidgetArt.makeSampleArt()
+    }
+
+    private func compactComparison(snapshot: NowPlayingSnapshot?, art: WidgetArt?, style: WidgetStyle) -> some View {
+        HStack(spacing: 16) {
+            CompactWidgetView(snapshot: snapshot, art: art, style: style, canvas: .inline)
+                .frame(width: 158, height: 158)
+            StandByWidgetContent(face: WidgetFace(snapshot), art: art, style: style)
+                .padding(12)
+                .frame(width: 158, height: 158)
+                .background(.black)
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                if ProcessInfo.processInfo.arguments.contains("-standByPreview") {
+                    VStack(spacing: 12) {
+                        HStack(spacing: 16) {
+                            Text("Home Screen").frame(width: 158)
+                            Text("StandBy").frame(width: 158)
+                        }
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        ForEach(WidgetStyle.allCases, id: \.self) { style in
+                            compactComparison(snapshot: snapshot, art: art, style: style)
+                        }
+                        compactComparison(snapshot: nil, art: nil, style: .artwork)
+                    }
+                }
+                PillWidgetView(snapshot: snapshot, art: art, style: .artwork, canvas: .inline).frame(width: 332, height: 112)
+                LargeWidgetView(snapshot: snapshot, art: art, style: .vinyl, canvas: .inline).frame(width: 332, height: 332)
+                LargeWidgetView(snapshot: snapshot, art: art, style: .glass, canvas: .inline).frame(width: 332, height: 332)
+                LockInlineWidgetView(snapshot: snapshot, lockStyle: .classic, canvas: .inline)
+                HStack(spacing: 16) {
+                    LockCircularWidgetView(snapshot: snapshot, art: art, lockStyle: .classic, canvas: .inline).frame(width: 58, height: 58)
+                    LockCircularWidgetView(snapshot: snapshot, art: art, lockStyle: .waveform, canvas: .inline).frame(width: 58, height: 58)
+                    LockRectangularWidgetView(snapshot: snapshot, art: art, lockStyle: .waveform, canvas: .inline).frame(width: 204, height: 58)
+                }
+                HStack(spacing: 16) {
+                    LockRectangularWidgetView(snapshot: snapshot, art: art, lockStyle: .deck, canvas: .inline).frame(width: 162, height: 58)
+                    LockRectangularWidgetView(snapshot: snapshot, art: art, lockStyle: .minimal, canvas: .inline).frame(width: 170, height: 60)
+                }
+                HStack(spacing: 16) {
+                    CompactWidgetView(snapshot: snapshot, art: art, style: .glass, canvas: .inline).frame(width: 158, height: 158)
+                    CompactWidgetView(snapshot: snapshot, art: art, style: .minimal, canvas: .inline).frame(width: 158, height: 158)
+                }
+                HStack(spacing: 16) {
+                    CompactWidgetView(snapshot: snapshot, art: art, style: .artwork, canvas: .inline).frame(width: 158, height: 158)
+                    CompactWidgetView(snapshot: snapshot, art: art, style: .vinyl, canvas: .inline).frame(width: 158, height: 158)
+                }
+                WideWidgetView(snapshot: snapshot, art: art, style: .glass, canvas: .inline).frame(width: 332, height: 156)
+                WideWidgetView(snapshot: snapshot, art: art, style: .vinyl, canvas: .inline).frame(width: 332, height: 156)
+            }
+            .padding(.horizontal, 27)
+            .padding(.vertical, 60)
+            .frame(maxWidth: .infinity)
+        }
+        .background(
+            LinearGradient(colors: [Color(red: 0.07, green: 0.09, blue: 0.16), Color(red: 0.14, green: 0.08, blue: 0.16)], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+        )
+    }
+}
+#endif

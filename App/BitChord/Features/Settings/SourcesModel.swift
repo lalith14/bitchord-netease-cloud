@@ -1,0 +1,402 @@
+import BitChordCore
+import Foundation
+import NetworkLibrary
+import Observation
+import Sources
+
+extension AddonAddress.Failure {
+    @MainActor var settingsMessage: String {
+        switch self {
+        case .invalid: return L10n.tr("addon_invalid_url")
+        case .httpsRequired: return L10n.tr("addon_https_required")
+        }
+    }
+}
+
+// The state and rules of ui/screens/SourcesScreen.kt and its editors (SourceEditorAlert,
+// ServerEditorHost as MainActivity.kt configured it for WebDAV and SMB), apart from the views.
+
+/// The Sources screen's list: the order sources are tried in, their switches, and what each row's
+/// second line says.
+@MainActor
+@Observable
+final class SourcesModel {
+    let registry: SourceRegistry
+    /// Last known reachability per source, filled in as the probes come back.
+    private(set) var health: [String: SourceHealth] = [:]
+    /// What each add-on said is left of its daily limit, by source id; see ``refreshCredits()``.
+    private(set) var credits: [String: AddonCredits.Line] = [:]
+    @ObservationIgnored private var loggedCredits = false
+
+    init(registry: SourceRegistry) {
+        self.registry = registry
+        refreshCredits()
+    }
+
+    /// Reads the figures already heard; asks nobody anything.
+    func refreshCredits() {
+        var lines: [String: AddonCredits.Line] = [:]
+        for config in addons { lines[config.id] = AddonCredits.shared.line(for: config) }
+        if lines != credits { credits = lines }
+    }
+
+    /// Once per visit, so a figure on the page can be checked against what the add-on said.
+    func logCredits() {
+        guard !loggedCredits, !credits.isEmpty else { return }
+        loggedCredits = true
+        for config in addons {
+            guard let line = credits[config.id] else { continue }
+            let words = switch line {
+            case .left(let left, let limit, let resets): "\(left) of \(limit) credits left, resets \(resets.formatted(date: .omitted, time: .shortened))"
+            case .usedUp(let back): "used up, back at \(back.formatted(date: .omitted, time: .shortened))"
+            case .notUsedYet: "not used yet today"
+            }
+            TrackLog.d("Sources", "Music sources page shows addon \(config.id.prefix(8)): \(words)")
+        }
+    }
+
+    /// Addons first, in the user's drag order: they are the only rows whose order is theirs.
+    var addons: [SourceConfig] { registry.configs.filter { $0.kind.isUserAdded } }
+
+    /// Everything else, ranked by kind, which is fixed and not something a drag should argue with.
+    var fixed: [SourceConfig] {
+        registry.configs.filter { !$0.kind.isUserAdded }.sorted { $0.kind.rank < $1.kind.rank }
+    }
+
+    /// Probes every server-backed source so an addon gets a reachability line (the only feedback
+    /// that a pasted URL was any good) and takes its manifest's own name.
+    func refreshHealth() async {
+        let results = await registry.refreshHealth()
+        health.merge(results) { _, new in new }
+    }
+
+    /// The ceiling in force right now: the only one this screen can speak for.
+    static func ceiling(settings: AppSettings, metered: Bool?) -> AudioQuality {
+        metered == true ? settings.audioQualityCellular : settings.audioQualityWifi
+    }
+
+    /// Switched on, but not reached on this connection. Said on the row rather than by moving the
+    /// switch, so the switch keeps meaning "I want this source".
+    static func skippedByQuality(_ config: SourceConfig, ceiling: AudioQuality) -> Bool {
+        config.enabled && !ceiling.permits(config.kind)
+    }
+
+    /// The group's footer: the order rule, then what caps lossless today if anything does.
+    func footer(ceiling: AudioQuality) -> String {
+        var text = L10n.sourcesOrderFooter
+        let anyLosslessSource = registry.configs.contains { $0.enabled && $0.isComplete && $0.kind.canServeLossless }
+        if ceiling != .lossless {
+            text += "\n\n" + L10n.sourcesQualityCapped
+        } else if !anyLosslessSource {
+            text += "\n\n" + L10n.sourcesNoLossless
+        }
+        return text
+    }
+
+    /// An address that needs editing takes priority over the current quality limit.
+    func statusLine(_ config: SourceConfig, ceiling: AudioQuality, metered: Bool) -> String {
+        if health[config.id] == .verificationRequired { return L10n.tr("addon_verification_required") }
+        if case .addressBlocked(let failure) = health[config.id] { return failure.settingsMessage }
+        if Self.skippedByQuality(config, ceiling: ceiling) {
+            return L10n.sourceSkippedByQuality(metered ? L10n.mobileData : L10n.wifi, ceiling.settingsLabel)
+        }
+        return Self.statusLine(config, health: health[config.id])
+    }
+
+    static func statusLine(_ config: SourceConfig, health: SourceHealth?) -> String {
+        let labels = config.kind.labels.prefix(3).joined(separator: " · ")
+        if !config.isComplete { return L10n.sourceSetupRequired }
+        if config.kind == .jioSaavn { return L10n.jiosaavnMismatchWarning }
+        switch health {
+        case .ok(let detail): return ([detail].compactMap { $0 } + [labels]).joined(separator: " · ")
+        case .rejected(let reason): return reason
+        case .verificationRequired: return L10n.tr("addon_verification_required")
+        case .addressBlocked(let failure): return failure.settingsMessage
+        case .unreachable(let reason): return L10n.sourceUnreachable(reason)
+        case nil: return config.kind.needsServer ? L10n.checking : labels
+        }
+    }
+
+    /// Only a rejection is coloured: a server that is merely down will be up again on its own.
+    func isRejected(_ config: SourceConfig) -> Bool {
+        if health[config.id] == .verificationRequired { return true }
+        if case .addressBlocked = health[config.id] { return true }
+        if case .rejected = health[config.id] { return true }
+        return false
+    }
+
+    /// YouTube gets no switch at all: it can't be switched off.
+    static func hasSwitch(_ config: SourceConfig) -> Bool { config.kind != .youtube }
+
+    /// Anything the user configured is theirs to edit; JioSaavn and YouTube have no address.
+    /// Neither has the built-in NetEase.
+    static func isEditable(_ config: SourceConfig) -> Bool { config.kind.needsServer && !config.isBuiltInNetEase }
+
+    /// Flips a source. Returns true instead when turning JioSaavn on needs the mismatch warning
+    /// confirmed first (then call ``confirmJioSaavn()``).
+    func setEnabled(_ config: SourceConfig, _ on: Bool) -> Bool {
+        if config.kind == .jioSaavn && on && !config.enabled { return true }
+        registry.setEnabled(config.id, on)
+        return false
+    }
+
+    func confirmJioSaavn() {
+        if let jioSaavn = registry.configs.first(where: { $0.kind == .jioSaavn }) {
+            registry.setEnabled(jioSaavn.id, true)
+        }
+    }
+
+    /// A drag within the addons.
+    func moveAddons(from source: IndexSet, to destination: Int) {
+        var ids = addons.map(\.id)
+        ids.move(fromOffsets: source, toOffset: destination)
+        registry.reorderAddons(ids)
+    }
+
+    /// Removes a user-added source by config.
+    func removeAddon(_ config: SourceConfig) {
+        guard config.kind.isUserAdded else { return }
+        registry.remove(config.id)
+    }
+}
+
+/// Add or edit a source that has an address (SourcesScreen.kt `SourceEditorAlert`).
+///
+/// Test is offered rather than required: a server that happens to be asleep is still worth saving.
+/// Both buttons probe the URL. Save allows temporary outages, but stops if the server
+/// requires app verification that this build cannot provide.
+@MainActor
+@Observable
+final class AddonEditorModel {
+    let registry: SourceRegistry
+    let original: SourceConfig
+    let isNew: Bool
+    /// Changing the address clears the result: it described the address it was run against.
+    var url: String { didSet { if url != oldValue { resetDraft() } } }
+    var renewURL = false { didSet { if renewURL != oldValue { resetDraft() } } }
+    var renewalLink = "" { didSet { if renewalLink != oldValue { resetDraft() } } }
+    private var draft: AddonRenewal?
+
+    private func resetDraft() {
+        status = nil
+        draft = nil
+    }
+    private(set) var busy = false
+    private(set) var status: String?
+    private(set) var statusIsGood = false
+
+    init(registry: SourceRegistry, config: SourceConfig) {
+        self.registry = registry
+        original = config
+        isNew = registry.config(config.id) == nil
+        url = config.baseUrl
+        renewURL = config.renewalID != nil
+        if renewURL {
+            do { renewalLink = try AddonRenewal.savedLink(for: config) }
+            catch {
+                DebugLog.w("Sources", "Could not read the saved renewal URL")
+                status = L10n.tr("addon_renewal_missing")
+            }
+        }
+    }
+
+    var title: String { isNew ? L10n.addAddon : original.displayName }
+    private var address: String { url.trimmingCharacters(in: .whitespacesAndNewlines) }
+    var addressError: String? {
+        if renewURL, !renewalLink.isEmpty, !AddonRenewal.validLink(renewalLink.trimmingCharacters(in: .whitespacesAndNewlines)) {
+            return L10n.tr("addon_renewal_invalid")
+        }
+        // Give guidance on public HTTP immediately. Wait for submission to flag incomplete input.
+        guard AddonAddress.issue(for: URL(string: address)) == .httpsRequired else { return nil }
+        return AddonAddress.Failure.httpsRequired.settingsMessage
+    }
+    var canSubmit: Bool { !busy && !address.isEmpty && addressError == nil && (!renewURL || !renewalLink.isEmpty) }
+
+    func proxyChanged() {
+        resetDraft()
+        if !isNew { registry.reloadAddonRoutes() }
+    }
+
+    func discardUnusedProxy() {
+        guard isNew, original.kind == .addon, registry.config(original.id) == nil else { return }
+        do { try AddonProxyStore.shared.save(AddonProxy(mode: .inherit), for: original.id) }
+        catch { DebugLog.w("Sources", "Could not remove the draft proxy") }
+    }
+
+    /// Runs the check; returns true when the source was stored.
+    @discardableResult
+    func run(save: Bool) async -> Bool {
+        guard canSubmit else { return false }
+        busy = true
+        status = nil
+        defer { busy = false }
+        let editing = isNew ? nil : original
+        let found: SourceConfig
+        let renewalHealth: SourceHealth?
+        do {
+            if renewURL {
+                let provider = draft ?? AddonRenewal(link: renewalLink)
+                draft = provider
+                (found, renewalHealth) = try await registry.probeRenewing(address, original: original, renewal: provider)
+            } else {
+                renewalHealth = nil
+                found = try await registry.identify(address, editing: editing, newAddonID: original.id)
+            }
+        } catch AddonError.verificationRequired {
+            statusIsGood = false
+            status = L10n.tr("addon_verification_required")
+            return false
+        } catch {
+            statusIsGood = false
+            let message = (error as? AddonAddress.Failure)?.settingsMessage ?? error.localizedDescription
+            status = message.isEmpty ? L10n.sourceUnrecognised : message
+            return false
+        }
+        // Checked against the identified base rather than the typed text, so an addon's root and
+        // its manifest.json are recognised as the one source they are.
+        if let existing = registry.duplicateOf(found.baseUrl, exceptId: editing?.id) {
+            statusIsGood = false
+            status = L10n.sourceAlreadyAdded(existing.displayName)
+            return false
+        }
+        let health: SourceHealth
+        if let renewalHealth { health = renewalHealth }
+        else { health = await registry.probeCandidate(found) }
+        statusIsGood = health.isOk
+        switch health {
+        case .ok(let detail): status = ([L10n.connected, found.kind.label] + [detail].compactMap { $0 }).joined(separator: " · ")
+        case .rejected(let reason), .unreachable(let reason): status = reason
+        case .verificationRequired:
+            status = L10n.tr("addon_verification_required")
+            return false
+        case .addressBlocked(let failure):
+            status = failure.settingsMessage
+            return false
+        }
+        guard save, !Task.isCancelled else { return false }
+        if renewURL || original.renewalID != nil {
+            guard health.isOk else { return false }
+            do { try registry.saveAddon(found, renewal: renewURL ? draft : nil) }
+            catch {
+                DebugLog.w("Sources", "Could not save addon renewal settings")
+                statusIsGood = false
+                status = L10n.tr("addon_renewal_save_failed")
+                return false
+            }
+        } else if isNew { registry.add(found) } else { registry.update(found) }
+        return true
+    }
+
+    func remove() {
+        registry.remove(original.id)
+    }
+}
+
+/// One personal library behind a server: WebDAV or SMB.
+@MainActor
+enum RemoteLibraryKind: String, Identifiable {
+    case webDAV, smb
+    nonisolated var id: String { rawValue }
+
+    var title: String { self == .webDAV ? L10n.webdav : L10n.smb }
+    var description: String { self == .webDAV ? L10n.webdavDescription : L10n.smbDescription }
+    var symbol: String { self == .webDAV ? "cloud" : "externaldrive.connected.to.line.below" }
+    var listSubtitle: String { self == .webDAV ? L10n.webdavSubtitle : L10n.smbSubtitle }
+    var disconnectTitle: String { self == .webDAV ? L10n.webdavDisconnect : L10n.smbDisconnect }
+
+    func testFailed(_ reason: String) -> String {
+        self == .webDAV ? L10n.webdavTestFailed(reason) : L10n.smbTestFailed(reason)
+    }
+
+    func isConfigured(_ settings: AppSettings) -> Bool {
+        self == .webDAV ? settings.isWebDAVConfigured : settings.isSMBConfigured
+    }
+
+    /// "server · user", "host · share · user", or "not set up".
+    func summary(_ settings: AppSettings) -> String {
+        switch self {
+        case .webDAV:
+            if settings.webdavUrl.isEmpty { return L10n.webdavNotConfigured }
+            return settings.webdavUsername.isEmpty ? settings.webdavUrl : "\(settings.webdavUrl) · \(settings.webdavUsername)"
+        case .smb:
+            if !settings.isSMBConfigured { return L10n.smbNotConfigured }
+            let base = "\(settings.smbHost) · \(settings.smbShare)"
+            return settings.smbUsername.isEmpty ? base : "\(base) · \(settings.smbUsername)"
+        }
+    }
+
+    /// The editor's fields, opening on the saved values.
+    func fields(_ settings: AppSettings) -> [ServerField] {
+        switch self {
+        case .webDAV:
+            return [
+                ServerField(placeholder: L10n.webdavServerUrlHint, value: settings.webdavUrl, kind: .url),
+                ServerField(placeholder: L10n.username, value: settings.webdavUsername),
+                ServerField(placeholder: L10n.password, value: settings.webdavPassword, kind: .password),
+            ]
+        case .smb:
+            return [
+                ServerField(placeholder: L10n.smbServerHint, value: settings.smbHost, kind: .url),
+                ServerField(placeholder: L10n.smbShareHint, value: settings.smbShare),
+                ServerField(placeholder: L10n.smbFolderHint, value: settings.smbBasePath),
+                ServerField(placeholder: L10n.username, value: settings.smbUsername),
+                ServerField(placeholder: L10n.password, value: settings.smbPassword, kind: .password),
+            ]
+        }
+    }
+
+    /// WebDAV needs its URL; SMB its host and share.
+    func canSubmit(_ values: [String]) -> Bool {
+        let filled = values.map { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        return self == .webDAV ? filled.first == true : filled.count >= 2 && filled[0] && filled[1]
+    }
+
+    /// Said while a WebDAV address on the open internet is plain `http`: the password and the music
+    /// would travel unencrypted. Nothing is refused, since some servers offer no more than that. A
+    /// bare name such as `http://nas` can only be on the local network.
+    func warning(_ values: [String]) -> String? {
+        guard self == .webDAV, let address = values.first?.trimmingCharacters(in: .whitespacesAndNewlines),
+              let url = URL(string: WebDavConfig.normalizeUrl(address)), url.host()?.contains(".") == true,
+              AddonAddress.issue(for: url) == .httpsRequired else { return nil }
+        return L10n.tr("webdav_http_warning")
+    }
+
+    /// Stores the fields, trimmed (passwords as typed).
+    func save(_ values: [String], to settings: AppSettings) {
+        let v = values.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        switch self {
+        case .webDAV:
+            settings.configureWebDAV(url: v[0], username: v[1], password: values[2])
+        case .smb:
+            settings.configureSMB(host: v[0], share: v[1], basePath: v[2], username: v[3], password: values[4])
+        }
+    }
+
+    func disconnect(_ settings: AppSettings) {
+        self == .webDAV ? settings.clearWebDAV() : settings.clearSMB()
+    }
+}
+
+/// One field of a server editor.
+struct ServerField: Hashable {
+    enum Kind { case text, url, password }
+    let placeholder: String
+    var value: String
+    var kind: Kind = .text
+}
+
+/// Runs a connection test against the values in an editor or the saved ones. Injected so tests
+/// don't need a server.
+typealias RemoteLibraryTester = @MainActor (RemoteLibraryKind, [String]) async throws -> Void
+
+/// The result line of a Test action: "Connected" or "<kind> test failed: <reason>".
+@MainActor
+func remoteLibraryTestResult(_ kind: RemoteLibraryKind, values: [String], tester: RemoteLibraryTester) async -> (message: String, ok: Bool) {
+    do {
+        try await tester(kind, values)
+        return (L10n.connected, true)
+    } catch {
+        let reason = error.localizedDescription
+        return (kind.testFailed(reason.isEmpty ? L10n.failed : reason), false)
+    }
+}

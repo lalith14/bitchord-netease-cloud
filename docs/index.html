@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <meta name="google-site-verification" content="AjaAzy3eTtG2NO2gTyLOd6_VNSmIWBGApRERF6C_yls" />
+  <title>BitChord iOS — Open-Source YouTube Music Client for iPhone &amp; iPad (Lossless FLAC &amp; IPA)</title>
+  <meta name="description" content="BitChord iOS is an open-source native SwiftUI YouTube Music client for iPhone and iPad with Hi-Res Lossless FLAC streaming, word-synced lyrics, AutoMix, Listen Together rooms, iOS Widgets, CarPlay, and Google Drive backup.">
+  <meta name="application-name" content="BitChord iOS">
+  <meta name="apple-mobile-web-app-title" content="BitChord iOS">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bitchord-ios.vercel.app/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="https://bitchord-ios.vercel.app/assets/bitchord-icon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://bitchord-ios.vercel.app/assets/bitchord-icon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://bitchord-ios.vercel.app/assets/bitchord-icon-192.png">
+  <link rel="icon" href="/assets/bitchord-icon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/bitchord-icon.png" sizes="180x180" type="image/png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="BitChord iOS">
+  <meta property="og:title" content="BitChord iOS — Open-Source YouTube Music Client for iPhone &amp; iPad">
+  <meta property="og:description" content="Native open-source YouTube Music client for iOS 17+ and iPadOS 17+ featuring Lossless FLAC audio, AutoMix, synced lyrics, Listen Together, iOS Widgets, and CarPlay.">
+  <meta property="og:url" content="https://bitchord-ios.vercel.app/">
+  <meta property="og:image" content="https://bitchord-ios.vercel.app/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BitChord iOS — Your music. Your way.">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BitChord iOS — Open-Source YouTube Music Client for iPhone &amp; iPad">
+  <meta name="twitter:description" content="Open-source YouTube Music client for iPhone &amp; iPad (iOS 17+) with Lossless FLAC, AutoMix, synced lyrics, Widgets &amp; Listen Together.">
+  <meta name="twitter:image" content="https://bitchord-ios.vercel.app/assets/og-card.png">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "BitChord iOS",
+      "alternateName": ["BitChord for iOS", "BitChord iPhone", "BitChord iPad"],
+      "url": "https://bitchord-ios.vercel.app/",
+      "sameAs": ["https://github.com/K007-K/BitChord"]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "BitChord iOS",
+      "alternateName": ["BitChord", "BitChord for iOS", "BitChord for iPad"],
+      "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
+      "applicationCategory": "MusicApplication",
+      "url": "https://bitchord-ios.vercel.app/",
+      "downloadUrl": "https://github.com/K007-K/BitChord/releases/latest",
+      "softwareVersion": "1.8.1",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "image": "https://bitchord-ios.vercel.app/assets/og-card.png",
+      "logo": "https://bitchord-ios.vercel.app/assets/bitchord-icon-192.png",
+      "sameAs": ["https://github.com/K007-K/BitChord"],
+      "description": "Open-source native SwiftUI YouTube Music client for iPhone and iPad with Hi-Res Lossless FLAC streaming, synced lyrics, AutoMix, cross-platform Listen Together rooms, iOS Widgets, CarPlay, and Google Drive backup.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Karthik (K007-K)",
+        "jobTitle": "iOS developer and maintainer",
+        "url": "https://github.com/K007-K"
+      },
+      "contributor": [
+        {
+          "@type": "Person",
+          "name": "Maanya Patel (maanya145)"
+        },
+        {
+          "@type": "Person",
+          "name": "Pradeep Naru (pradeep-git-dev)"
+        },
+        {
+          "@type": "Person",
+          "name": "Kushagra Singh",
+          "url": "https://github.com/kushagrasinghx/BitChord"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I install BitChord iOS on iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add the BitChord source to AltStore Classic, SideStore or FlareStore on iOS 17 or later. You can also download the IPA from GitHub Releases and sign it with ESign."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BitChord iOS support Lossless FLAC, Widgets, and Listen Together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. BitChord iOS supports Hi-Res Lossless FLAC and Dolby Atmos add-ons, word-synced lyrics, AutoMix transitions, Home and Lock Screen iOS Widgets, CarPlay, and cross-platform Listen Together rooms synced with Android."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BitChord for iOS free and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. BitChord for iOS is completely free and open source under the GPLv3 license on GitHub at K007-K/BitChord."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      --bg: #000000;
+      --bg-elevated: #000000;
+      --bg-subtle: #080808;
+      --box-surface: #070709;
+      --surface: #08080a;
+      --surface-hover: #101014;
+      --nav-bg: rgba(0, 0, 0, 0.88);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-muted: #86868b;
+
+      --btn-primary-bg: #f5f5f7;
+      --btn-primary-fg: #000000;
+      --btn-secondary-bg: #0a0a0a;
+
+      --accent-indigo: #5e5ce6;
+      --accent-purple: #bf5af2;
+      --accent-pink: #ff375f;
+      --accent-green: #30d158;
+      --accent-blue: #0a84ff;
+
+      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.55);
+      --shadow-phone: 0 36px 90px rgba(0, 0, 0, 0.75);
+
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-box: 28px;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --max-width: 1140px;
+
+      /* Dark Gradient Box Surfaces */
+      --box-grad-slate: radial-gradient(circle at 18% 18%, rgba(161, 161, 170, 0.24), transparent 62%), linear-gradient(145deg, #202024 0%, #0b0b0d 100%);
+      --box-grad-taupe: radial-gradient(circle at 20% 22%, rgba(168, 162, 158, 0.22), transparent 62%), linear-gradient(145deg, #252221 0%, #0c0b0b 100%);
+      --box-grad-indigo: radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.40), transparent 62%), linear-gradient(145deg, #19163a 0%, #090912 100%);
+      --box-grad-moss: radial-gradient(circle at 20% 20%, rgba(101, 163, 13, 0.30), transparent 62%), linear-gradient(145deg, #1f2614 0%, #0a0c08 100%);
+      --box-grad-teal: radial-gradient(circle at 18% 22%, rgba(20, 184, 166, 0.30), transparent 62%), linear-gradient(145deg, #0d2322 0%, #080d0d 100%);
+    }
+
+    ::selection {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 0.35s var(--ease-smooth), color 0.25s ease;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+
+    /* Keep the brand and source link aligned with the hero. */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav.scrolled {
+      background: rgb(6 5 5 / 82%);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      box-shadow: inset 0 -1px var(--border);
+    }
+
+    .nav-inner {
+      width: min(100%, var(--max-width));
+      margin-inline: auto;
+      padding-inline: 24px;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      height: 72px;
+    }
+
+    .nav-brand { justify-self: start; }
+    .nav-wordmark { display: block; width: 142px; height: auto; }
+    .nav-links { display: flex; gap: clamp(20px, 2.6vw, 36px); }
+    .nav-links a, .nav-source {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      color: #bebbb9;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .nav-source {
+      justify-self: end;
+      gap: 9px;
+      padding-inline: 17px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      color: white;
+      background: rgb(255 255 255 / 4%);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: white; }
+    .nav-source:hover { background: rgb(255 255 255 / 12%); }
+
+    @media (max-width: 880px) {
+      .nav-links .nav-secondary { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-inner {
+        height: 64px;
+        grid-template-columns: 1fr auto;
+        padding-inline: 18px;
+      }
+      .nav-links { display: none; }
+      .nav-wordmark { width: 125px; }
+      .nav-source { min-height: 40px; padding-inline: 14px; }
+    }
+
+    .star-icon {
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    /* Amber hero and synced lyrics preview */
+    @keyframes mesh-drift-a {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(4%, -4%, 0) scale(1.06); }
+    }
+    @keyframes mesh-drift-b {
+      0% { transform: translate3d(0, 0, 0) scale(1.04); }
+      100% { transform: translate3d(-4%, 4%, 0) scale(0.96); }
+    }
+    @keyframes mesh-drift-c {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(3%, 5%, 0) scale(1.05); }
+    }
+
+    .hero-top-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 88px 24px 20px;
+    }
+
+    @media (max-width: 680px) {
+      .hero-top-section { padding: 84px 16px 14px; }
+    }
+
+    .hero-ref-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: var(--radius-box);
+      background: #060504;
+      box-shadow: inset 0 0 0 0.8px rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-mesh-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mesh-blob {
+      position: absolute;
+      border-radius: 9999px;
+      will-change: transform;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(0, 0, 0, 0.58) 100%);
+    }
+
+    .hero-ref-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      align-items: end;
+      gap: 28px;
+      padding: 0 44px;
+    }
+
+    .hero-ref-copy {
+      align-self: center;
+      min-width: 0;
+      padding: 46px 0 50px;
+      text-align: left;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .hero-brand-wordmark {
+      width: clamp(220px, 26vw, 316px);
+      height: auto;
+      display: block;
+      margin: 0 0 14px;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 1.05rem + 1.25vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.94rem, 0.89rem + 0.2vw, 1.04rem);
+      color: rgba(255, 255, 255, 0.76);
+      max-width: 48ch;
+      text-wrap: pretty;
+      margin-bottom: 26px;
+      line-height: 1.62;
+    }
+
+    .hero-ref-actions {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      width: min(100%, 395px);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-ref-actions a {
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    .btn-ref-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #000000;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .btn-ref-white:hover {
+      background: #ffffff;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-ref-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 17px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: inset 0 0 0 0.8px rgba(255, 255, 255, 0.22);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .btn-ref-glass:hover {
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 0 0 0.8px rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .hero-ref-meta-1 {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .hero-ref-meta-2 {
+      margin-top: 6px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    .hero-ref-meta-1 strong,
+    .hero-ref-meta-2 strong,
+    .hero-ref-meta-2 a {
+      color: rgba(255, 255, 255, 0.86);
+      font-weight: 600;
+    }
+
+    .hero-ref-meta-2 a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Cropped Flat Bottom-Edge 2D iPhone */
+    .hero-phone-clip {
+      position: relative;
+      align-self: end;
+      width: 100%;
+      height: 540px;
+      margin-top: 28px;
+      /* The outer card clips the phone at its base without cutting off the sides. */
+      overflow: visible;
+    }
+
+    .hero-phone-scaler {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform-origin: top center;
+      transform: translateX(-50%) scale(0.96);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+
+    @media (min-width: 1120px) {
+      .hero-phone-scaler {
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    @media (min-width: 921px) and (max-width: 1030px) {
+      .hero-phone-scaler { transform: translateX(-50%) scale(0.86); }
+      .hero-phone-clip { height: 496px; }
+    }
+
+    @media (max-width: 920px) {
+      .hero-ref-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 22px;
+        gap: 22px;
+      }
+      .hero-ref-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 36px 0 8px;
+      }
+      .hero-brand-wordmark {
+        margin: 0 auto 14px;
+      }
+      .hero-phone-clip {
+        height: 410px;
+        margin-top: 6px;
+      }
+      .hero-phone-scaler {
+        transform: translateX(-50%) scale(0.86);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .hero-ref-grid { padding-inline: 16px; }
+      .hero-ref-actions { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .hero-ref-actions a { padding-inline: 6px; font-size: 0.8rem; }
+      .eyebrow { font-size: clamp(0.6rem, 2.8vw, 0.74rem); padding-inline: 10px; }
+      .hero-ref-meta-1, .hero-ref-meta-2 { text-wrap: balance; }
+      .hero-phone-clip {
+        height: 360px;
+      }
+      .hero-phone-scaler {
+        transform: translateX(-50%) scale(0.75);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-ref-actions { grid-template-columns: 1fr; }
+      .hero-phone-clip {
+        height: 315px;
+      }
+      .hero-phone-scaler {
+        transform: translateX(-50%) scale(0.65);
+      }
+    }
+
+    .iphone-chassis {
+      width: 416px;
+      border-radius: 58px;
+      background: #1b1b1d;
+      padding: 2px;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .iphone-bezel {
+      border-radius: 56px;
+      background: #000000;
+      padding: 11px;
+    }
+
+    .iphone-screen {
+      position: relative;
+      isolation: isolate;
+      height: 760px;
+      overflow: hidden;
+      border-radius: 46px;
+      background: radial-gradient(circle at 54% 48%, #854d0e 0%, #451a03 45%, #160c04 82%, #090603 100%);
+      text-align: left;
+    }
+
+    .iphone-blur-bg {
+      position: absolute;
+      inset: -32px;
+      background-image: url("https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/25/b4/5525b4ec-5854-7526-a2c9-df9d78fc89ec/885288108606.jpg/500x500bb.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(44px) saturate(1.15);
+      transform: translateZ(0) scale(1.2);
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .iphone-amber-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 54% 52%, rgba(217, 119, 6, 0.34) 0%, rgba(120, 53, 15, 0.18) 46%, rgba(10, 8, 5, 0.72) 100%);
+    }
+
+    .iphone-island {
+      position: relative;
+      z-index: 3;
+      width: 112px;
+      height: 29px;
+      margin: 14px auto 0;
+      border-radius: 9999px;
+      background: #000000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .iphone-grabber {
+      position: relative;
+      z-index: 3;
+      width: 38px;
+      height: 4px;
+      margin: 13px auto 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    .iphone-track-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px 12px;
+    }
+
+    .iphone-track-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .iphone-cover {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .iphone-track-meta { min-width: 0; flex: 1; }
+
+    .iphone-track-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .iphone-track-artist {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .iphone-track-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .iphone-circle-btn {
+      border: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      color: rgba(255, 255, 255, 0.92);
+      transition: background-color 0.2s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .iphone-circle-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: scale(1.06);
+    }
+
+    .iphone-circle-btn.liked svg {
+      fill: #ff375f;
+      stroke: #ff375f;
+    }
+
+    .iphone-lyrics-viewport {
+      position: relative;
+      z-index: 3;
+      height: 410px;
+      overflow: hidden;
+      padding: 16px 26px 0;
+    }
+
+    .lyrics-track {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: transform 0.68s var(--ease-spring);
+    }
+
+    .lyric-line {
+      font-family: var(--font-display);
+      font-size: 25.5px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: rgba(255, 255, 255, 0.44);
+      cursor: pointer;
+      transition: color 0.45s ease, opacity 0.45s ease;
+    }
+
+    .lyric-line.past {
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    .lyric-line.far {
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    @keyframes lyric-glow {
+      0% { color: rgb(255 255 255 / 44%); text-shadow: none; }
+      15% { color: white; text-shadow: 0 0 5px #fff9, 0 0 15px #ffcb87e6; }
+      75%, 100% { color: white; text-shadow: none; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lyric-line.active .lyric-letter {
+        animation: lyric-glow var(--glow-duration) ease-out var(--delay) both;
+      }
+
+      .lyrics-track.paused .lyric-letter {
+        animation-play-state: paused;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-mesh-wrap .mesh-blob { animation: none !important; }
+      .lyrics-track, .lyric-line { transition: none; }
+      .lyric-line.active { color: white; }
+    }
+
+    /* Integrations Strip + Reference Replay Showcase Box */
+    .integrations-section {
+      max-width: var(--max-width);
+      margin: 56px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .ref-section-heading {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .ref-section-sub {
+      margin: 5px auto 0;
+      max-width: 580px;
+      font-size: 13px;
+      line-height: 18px;
+      color: rgba(255, 255, 255, 0.5);
+      text-wrap: balance;
+    }
+
+    .integrations-list {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 22px 36px;
+      list-style: none;
+    }
+
+    .integrations-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .integrations-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    .replay-section {
+      max-width: var(--max-width);
+      margin: 60px auto 0;
+      padding: 0 24px 20px;
+      scroll-margin-top: 72px;
+    }
+
+    .replay-box {
+      overflow: hidden;
+      border-radius: 24px;
+      background: #0a0a0a;
+      padding: 48px 0 30px;
+      box-shadow: inset 0 0 0 0.8px rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 640px) {
+      .replay-box {
+        padding-top: 54px;
+      }
+    }
+
+    .replay-header {
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .replay-track {
+      margin-top: 34px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 8px 40px 14px;
+      scrollbar-width: none;
+      list-style: none;
+    }
+
+    .replay-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .integrations-section {
+        margin-top: 42px;
+        padding: 0 16px;
+      }
+      .replay-section {
+        margin-top: 46px;
+        padding: 0 16px 14px;
+      }
+      .replay-track {
+        padding: 8px 20px 14px;
+      }
+    }
+
+    .replay-card {
+      position: relative;
+      display: block;
+      flex: 0 0 300px;
+      width: 300px;
+      aspect-ratio: 1.586;
+      overflow: hidden;
+      border-radius: 20px;
+      scroll-snap-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s var(--ease-spring);
+    }
+
+    .replay-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .rc-mesh-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .rc-mesh-canvas {
+      position: absolute;
+      inset: 0;
+      transform: scale(1.3);
+      filter: blur(20px);
+    }
+
+    .rc-blob {
+      position: absolute;
+      aspect-ratio: 1 / 1;
+      width: 124%;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+    }
+
+    .rc-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .rc-spot {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, 0.22), transparent 70%);
+      transition: opacity 0.45s ease;
+    }
+
+    .replay-card:hover .rc-spot,
+    .replay-card:hover .rc-border-glow {
+      opacity: 1;
+    }
+
+    .rc-ring {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .rc-border-glow {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      opacity: 0;
+      background: radial-gradient(180px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, 0.9), transparent 70%);
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      transition: opacity 0.45s ease;
+    }
+
+    .rc-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 16px 18px;
+      color: #ffffff;
+    }
+
+    .rc-top {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .rc-eyebrow {
+      flex: 1;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 13px;
+      letter-spacing: 1.4px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .rc-wave {
+      margin-left: 10px;
+      width: 34px;
+      height: 22px;
+      flex-shrink: 0;
+      fill: #ffffff;
+    }
+
+    .rc-spacer-top { flex: 1; }
+    .rc-spacer-mid { flex: 0.85; }
+
+    .rc-stat {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 30px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      background-image: linear-gradient(to bottom, #ffffff, #f3f4f8, #c9ccd6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2.5px 2px rgba(0, 0, 0, 0.6));
+    }
+
+    .rc-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .rc-bottom {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .rc-meta-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rc-owner {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background-image: linear-gradient(to bottom, #ffffff, #f3f4f8, #c9ccd6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2.5px 2px rgba(0, 0, 0, 0.6));
+    }
+
+    .rc-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rc-meta-right {
+      margin-left: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .rc-member-kicker {
+      text-align: right;
+      font-size: 7px;
+      font-weight: 500;
+      text-transform: uppercase;
+      line-height: 8px;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .rc-member-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      background-image: linear-gradient(to bottom, #ffffff, #f3f4f8, #c9ccd6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2.5px 2px rgba(0, 0, 0, 0.6));
+    }
+
+    .replay-arrows {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .replay-arrow-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.72);
+      transition: color 0.3s ease, background-color 0.25s ease, opacity 0.3s ease;
+    }
+
+    .replay-arrow-btn:hover:not(:disabled) {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .replay-arrow-btn:disabled {
+      cursor: default;
+      opacity: 0.3;
+    }
+
+    .replay-arrow-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Apple-Style Dark Features Bento */
+    .apple-features {
+      max-width: var(--max-width);
+      margin: 56px auto 0;
+      padding: 32px 24px 28px;
+      scroll-margin-top: 72px;
+    }
+
+    .apple-features-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .apple-features-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 1.35rem + 2.1vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: #f5f5f7;
+      text-wrap: balance;
+    }
+
+    .apple-features-sub {
+      margin: 14px auto 0;
+      max-width: 540px;
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: #a1a1a6;
+      text-wrap: balance;
+    }
+
+    .apple-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .apple-tile {
+      scroll-margin-top: 94px;
+      container-type: inline-size;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 62%),
+        #111113;
+      padding: 32px 30px 28px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .apple-tile:is(:target, :focus-within, :has([aria-expanded="true"])) {
+      box-shadow: inset 0 0 0 1px #f6c48f66, 0 14px 32px #0005;
+    }
+
+    .feature-toggle {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      letter-spacing: inherit;
+      gap: 10px;
+      background: none;
+      border: 0;
+    }
+
+    .feature-toggle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .apple-tile .apple-inline-link { position: relative; z-index: 2; }
+
+    .feature-plus {
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 8%);
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-plus::before, .feature-plus::after {
+      content: "";
+      grid-area: 1 / 1;
+      width: 12px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .feature-plus::after { transform: rotate(90deg); }
+    .feature-toggle[aria-expanded="true"] .feature-plus {
+      transform: rotate(45deg);
+      background: #ffe0bc;
+      color: #261606;
+    }
+
+    /* Reserve the larger face's height so adjacent cards stay put when opened. */
+    .feature-preview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 22px;
+    }
+
+    .feature-preview > * { grid-area: 1 / 1; }
+    .feature-tip {
+      display: grid;
+      align-content: center;
+      padding: 16px 18px;
+      gap: 5px;
+      font-size: 0.92rem;
+      color: #ffdfbb;
+      border-radius: 18px;
+      background: #0c0b0a;
+    }
+    .feature-tip p { font-size: 0.87rem; line-height: 1.48; color: #d0cdca; }
+    .feature-tip[aria-hidden="true"],
+    .feature-preview:has(.feature-tip[aria-hidden="false"]) .apple-stage {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .tile-span-7 { grid-column: span 7; }
+    .tile-span-5 { grid-column: span 5; }
+    .tile-span-4 { grid-column: span 4; }
+    .tile-span-6 { grid-column: span 6; }
+
+    .apple-tile h3 {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      line-height: 1.22;
+      color: #f5f5f7;
+      margin-bottom: 8px;
+    }
+
+    .apple-tile p {
+      font-size: 0.94rem;
+      line-height: 1.54;
+      color: #b8b8bf;
+      max-width: 48ch;
+      text-wrap: pretty;
+    }
+
+    .apple-inline-link {
+      color: #f5f5f7;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .apple-inline-link:hover {
+      text-decoration-color: #ffffff;
+    }
+
+    .apple-stage {
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.42);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      padding: 18px 20px;
+      min-height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Lossless EQ vignette */
+    .stage-lossless {
+      background: radial-gradient(ellipse at 12% 100%, #442c17, transparent 66%), #0b0a0a;
+    }
+
+    .stage-eq-bars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(40%, 192px);
+      height: 60px;
+    }
+
+    .stage-eq-bars span {
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(#fff6df, #edac65);
+    }
+
+    .stage-lossless-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      text-align: right;
+    }
+
+    .stage-lossless-badge strong {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f5f5f7;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-lossless-badge > span {
+      font-size: 0.76rem;
+      color: #b6aea6;
+    }
+
+    /* Listen Together vignette */
+    .stage-sync {
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      background: radial-gradient(ellipse at 50% 0%, #153128, transparent 82%), #090d0c;
+    }
+
+    .stage-device-pair {
+      display: flex;
+      width: min(100%, 290px);
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f5f5f7;
+    }
+
+    .stage-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.55);
+      flex-shrink: 0;
+    }
+
+    .stage-connector {
+      flex: 1;
+      min-width: 24px;
+      max-height: 30px;
+      color: #7de5b4;
+    }
+
+    .stage-caption {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #c0d7ca;
+    }
+
+    /* AutoMix vignette */
+    .stage-automix {
+      background: linear-gradient(120deg, #211c34, #0c0b11 60%, #13202a);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stage-automix svg {
+      width: 100%;
+      height: 36px;
+      display: block;
+    }
+
+    .stage-automix-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #c5bfd7;
+    }
+
+    /* Lyrics vignette */
+    .stage-lyrics {
+      background: linear-gradient(125deg, #452411, #180e0b 84%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .sl-dim {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .sl-now {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f5f5f7;
+      letter-spacing: -0.01em;
+    }
+
+    .sl-now span { color: #d3a888; }
+
+    /* Vinyl widget preview */
+    .stage-widgets {
+      justify-content: center;
+      background: linear-gradient(135deg, #332023, #120f11 80%);
+    }
+
+    .vinyl-record {
+      flex: none;
+      width: clamp(48px, 23cqw, 70px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #131113 4%, #e88170 5% 24%, transparent 25%),
+        repeating-radial-gradient(circle, #0005 0 1px, transparent 1px 3px),
+        conic-gradient(#09090a, #484447 15%, #09090a 28% 50%, #484447 65%, #09090a 78%);
+      box-shadow: 0 0 0 1px #ffffff24, 0 4px 10px #0008;
+    }
+
+    .widget-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.81rem;
+      text-align: center;
+    }
+
+    /* Clean divided spec rows for storage & cloud */
+    .stage-specs {
+      padding: 14px 18px;
+      min-height: 92px;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .stage-spec-item {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stage-spec-item strong {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f5f5f7;
+    }
+
+    .stage-spec-item span {
+      font-size: 0.75rem;
+      color: #aaaab2;
+    }
+
+    .stage-spec-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .apple-extras-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #8e8e93;
+    }
+
+    @media (max-width: 960px) {
+      .apple-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tile-span-7 { grid-column: span 2; }
+      .tile-span-5,
+      .tile-span-4,
+      .tile-span-6 { grid-column: span 1; }
+    }
+
+    @media (max-width: 680px) {
+      .apple-features {
+        margin-top: 38px;
+        padding: 20px 16px 14px;
+      }
+      .apple-features-head {
+        margin-bottom: 28px;
+      }
+      .apple-bento {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .tile-span-7,
+      .tile-span-5,
+      .tile-span-4,
+      .tile-span-6 { grid-column: span 1; }
+      .apple-tile {
+        border-radius: 22px;
+        padding: 24px 20px 22px;
+      }
+    }
+
+    @container (max-width: 420px) {
+      .stage-lossless, .stage-specs { flex-direction: column; }
+      .stage-eq-bars { width: min(85%, 180px); height: 42px; }
+      .stage-lossless-badge { align-items: center; text-align: center; }
+      .stage-specs { align-items: stretch; text-align: left; }
+      .stage-spec-item {
+        flex-flow: row wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 3px 8px;
+      }
+      .stage-spec-divider { height: 1px; width: 100%; }
+    }
+
+    @container (max-width: 270px) {
+      .apple-stage { padding-inline: 12px; }
+      .stage-device-pair { gap: 6px; }
+    }
+
+    /* Apple-Style Sideloading Guide */
+    .apple-install {
+      max-width: var(--max-width);
+      margin: 56px auto 0;
+      padding: 36px 24px 32px;
+      scroll-margin-top: 72px;
+    }
+
+    .apple-install-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+
+    .apple-install-card {
+      border-radius: 28px;
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 60%),
+        #111113;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .apple-install-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .apple-segmented {
+      position: relative;
+      isolation: isolate;
+      display: inline-grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      gap: 2px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .apple-segmented [role="tab"] {
+      min-height: 40px;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #a1a1a6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .apple-segmented [role="tab"]:hover {
+      color: #f5f5f7;
+    }
+
+    .apple-segmented [role="tab"][aria-selected="true"] {
+      color: #000000;
+    }
+
+    .apple-segmented [role="tab"]:focus-visible { outline-offset: -3px; }
+    .apple-segmented::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 4px auto auto 4px;
+      width: calc((100% - 14px) / 4);
+      height: calc(100% - 8px);
+      border-radius: var(--radius-pill);
+      background: #f5f5f7;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transform: translateX(calc(var(--tab-index, 0) * (100% + 2px)));
+    }
+
+    .apple-install-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #000000;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+
+    .apple-install-cta:hover {
+      background: #ffffff;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .install-source:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .install-source-info {
+      flex: 1 1 290px;
+      min-width: 0;
+      font-size: 0.9rem;
+    }
+
+    #source-url {
+      display: block;
+      color: var(--text-secondary);
+      font: 0.8rem/1.6 var(--font-mono);
+      overflow-wrap: anywhere;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
+    #source-url:hover { text-decoration: underline; }
+    #source-status { color: var(--text-primary); }
+    #add-source[hidden] { display: none; }
+
+    #add-source:not([hidden]) + #copy-source {
+      background: var(--surface-hover);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    @keyframes tab-panel-enter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .install-progress {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 18px 30px 0;
+      font-size: 0.84rem;
+      color: #c6c6ca;
+    }
+
+    #step-count { font-variant-numeric: tabular-nums; color: white; }
+    .install-progress progress {
+      appearance: none;
+      width: 100%;
+      grid-column: 1 / -1;
+      height: 4px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      background: #ffffff17;
+      accent-color: #77e1ad;
+    }
+    .install-progress progress::-webkit-progress-bar { background: transparent; }
+    .install-progress progress::-webkit-progress-value { background: #77e1ad; }
+    .install-progress progress::-moz-progress-bar { background: #77e1ad; }
+
+    .apple-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .apple-step {
+      padding: 28px 26px;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.25s ease;
+    }
+
+    .apple-step:last-child {
+      border-right: 0;
+    }
+
+    .step-label {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .apple-step-num {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      color: #f5f5f7;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .step-check:focus-visible + .apple-step-num {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 3px;
+    }
+    .step-check:checked + .apple-step-num {
+      color: transparent;
+      background: #77e1ad;
+      position: relative;
+    }
+    .step-check:checked + .apple-step-num::after {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 6px;
+      border-bottom: 2px solid #0a2215;
+      border-left: 2px solid #0a2215;
+      transform: translateY(-1px) rotate(-45deg);
+    }
+    .apple-step:has(:checked) { background: #77e1ad09; }
+    #install-source #copy-source.copied { color: #9af1c5; background: #11281d; }
+    #copy-source { min-width: min(100%, 210px); }
+
+    .apple-step h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #f5f5f7;
+      margin-bottom: 6px;
+    }
+
+    .apple-step p {
+      font-size: 0.88rem;
+      color: #a1a1a6;
+      line-height: 1.54;
+    }
+
+    .apple-step strong {
+      color: #f5f5f7;
+      font-weight: 600;
+    }
+
+    .apple-install-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      padding: 18px 30px;
+      background: rgba(0, 0, 0, 0.34);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #8e8e93;
+    }
+
+    .apple-install-foot strong {
+      color: #f5f5f7;
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .apple-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .apple-step:nth-child(2n) {
+        border-right: 0;
+      }
+      .apple-step:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .apple-install {
+        margin-top: 38px;
+        padding: 20px 16px 14px;
+      }
+      .apple-install-head {
+        margin-bottom: 26px;
+      }
+      .apple-install-card {
+        border-radius: 22px;
+      }
+      .apple-install-bar, .install-source:not([hidden]) {
+        padding: 18px 20px;
+      }
+      .apple-segmented {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        border-radius: 24px;
+        width: 100%;
+      }
+      .apple-segmented::before {
+        width: calc((100% - 10px) / 2);
+        height: calc((100% - 10px) / 2);
+        transform: translate(calc(var(--tab-col, 0) * (100% + 2px)), calc(var(--tab-row, 0) * (100% + 2px)));
+      }
+      .install-progress { padding: 16px 20px 0; }
+      .apple-segmented [role="tab"] {
+        min-height: 44px;
+        padding: 10px 4px;
+      }
+      .apple-install-cta {
+        min-height: 44px;
+        width: 100%;
+      }
+      .apple-steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .apple-step {
+        padding: 22px 20px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .apple-step:last-child {
+        border-bottom: 0;
+      }
+      .apple-install-foot {
+        padding: 16px 20px;
+      }
+    }
+
+    /* Apple-Style Credits & Contributions */
+    .apple-credits {
+      max-width: var(--max-width);
+      margin: 56px auto 0;
+      padding: 36px 24px 64px;
+      scroll-margin-top: 72px;
+    }
+
+    .apple-credits-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+
+    .apple-credits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .apple-credit-card {
+      border-radius: 28px;
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 60%),
+        #111113;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      padding: 32px 30px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background-color 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), transform 0.4s var(--ease-spring);
+    }
+
+    .apple-credit-card:hover {
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+        #161618;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 24px 48px rgba(0, 0, 0, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .apple-credit-role {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #8e8e93;
+      margin-bottom: 4px;
+    }
+
+    .apple-credit-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #f5f5f7;
+      line-height: 1.2;
+    }
+
+    .apple-credit-card p,
+    .apple-credit-list {
+      font-size: 0.94rem;
+      color: #a1a1a6;
+      line-height: 1.56;
+    }
+
+    .apple-credit-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .apple-credit-list strong {
+      color: #f5f5f7;
+      font-weight: 600;
+    }
+
+    .apple-credit-link {
+      margin-top: auto;
+      padding-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #f5f5f7;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.28);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.2s ease, transform 0.28s var(--ease-spring);
+    }
+
+    .apple-credit-link:hover {
+      text-decoration-color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    @media (max-width: 960px) {
+      .apple-credits-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .apple-credits {
+        margin-top: 38px;
+        padding: 20px 16px 46px;
+      }
+      .apple-credits-head {
+        margin-bottom: 26px;
+      }
+      .apple-credit-card {
+        border-radius: 22px;
+        padding: 24px 20px 22px;
+      }
+    }
+
+    /* Smooth Staggered Scroll Reveals */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+        transition:
+          opacity 0.65s var(--ease-spring) calc(var(--stagger, 0) * 55ms),
+          transform 0.65s var(--ease-spring) calc(var(--stagger, 0) * 55ms);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        will-change: auto;
+      }
+    }
+
+    /* Keep the maintainer's project links separate from the Android credit. */
+    .maintainer {
+      isolation: isolate;
+      position: relative;
+    }
+
+    .maintainer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(280px circle at var(--light-x, 20%) var(--light-y, 15%), #ffc17b20, transparent);
+      opacity: 0;
+    }
+
+    .maintainer:focus-within::before { opacity: 1; }
+    .apple-credit-list a {
+      font-weight: 600;
+      color: #f5f5f7;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: #ffffff45;
+    }
+    .apple-credit-list a:is(:hover, :focus-visible, :active) {
+      color: #ffd8ad;
+      text-decoration-color: currentColor;
+    }
+    .maintainer .apple-credit-link { align-self: flex-start; min-height: 44px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .maintainer:hover::before { opacity: 1; }
+      .apple-tile:hover { background-color: #19191c; }
+      .feature-toggle:hover .feature-plus { box-shadow: 0 0 0 4px #ffffff0b; }
+      .step-label:hover .apple-step-num { box-shadow: 0 0 0 3px #ffffff19; }
+    }
+
+    @keyframes eq-pulse {
+      35% { transform: scaleY(0.38); }
+      70% { transform: scaleY(1.12); }
+    }
+    @keyframes draw-mix {
+      from { stroke-dashoffset: 244; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes step-check {
+      45% { transform: scale(1.14); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Entrance delays do not apply to subsequent pointer and keyboard feedback. */
+      :is(.apple-tile, .maintainer).reveal {
+        transition:
+          opacity 360ms ease calc(var(--stagger, 0) * 35ms),
+          transform 390ms var(--ease-spring) calc(var(--stagger, 0) * 35ms),
+          translate 250ms var(--ease-spring), background-color 200ms, box-shadow 240ms;
+      }
+      :is(.apple-tile, .maintainer):focus-within { translate: 0 -3px; }
+      .feature-plus, .maintainer .apple-credit-link span {
+        transition: transform 300ms var(--ease-spring), background-color 180ms, color 180ms, box-shadow 180ms;
+      }
+      .feature-preview > * {
+        transition: opacity 200ms ease-out, transform 300ms var(--ease-spring), visibility 0s;
+      }
+      .feature-tip[aria-hidden="true"],
+      .feature-preview:has(.feature-tip[aria-hidden="false"]) .apple-stage {
+        transform: translateY(5px) scale(0.98);
+        transition: opacity 130ms ease-in, transform 160ms ease-in, visibility 0s 160ms;
+      }
+      .vinyl-record { transition: transform 650ms var(--ease-spring); }
+      .sl-now span, .stage-spec-item { transition: color 280ms, transform 280ms var(--ease-spring); }
+      .maintainer::before { transition: opacity 220ms; }
+      .apple-credit-list a { transition: color 180ms, text-decoration-color 180ms; }
+      .maintainer .apple-credit-link:is(:hover, :focus-visible) span { transform: translateX(5px); }
+
+      .apple-segmented::before { transition: transform 280ms var(--ease-spring); }
+      .apple-segmented [role="tab"] { transition: color 140ms ease; }
+      #install [role="tabpanel"]:not([hidden]) .apple-step {
+        animation: tab-panel-enter 260ms var(--ease-spring) backwards;
+      }
+      #install .apple-steps-grid .apple-step:nth-child(2) { animation-delay: 40ms; }
+      #install .apple-steps-grid .apple-step:nth-child(3) { animation-delay: 80ms; }
+      #install .apple-steps-grid .apple-step:nth-child(4) { animation-delay: 120ms; }
+      .install-progress progress::-webkit-progress-value { transition: width 300ms var(--ease-spring); }
+      .apple-step-num { transition: background-color 180ms, box-shadow 180ms; }
+      .step-check:checked + .apple-step-num, #copy-source.copied svg { animation: step-check 260ms ease-out; }
+      .apple-install-cta:active { transform: scale(0.97); transition-duration: 80ms; }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      :is(.apple-tile, .maintainer):hover { translate: 0 -3px; }
+      .apple-tile:hover .stage-eq-bars span,
+      .apple-tile:hover .stage-connector path:last-child {
+        transform-origin: center;
+        animation: eq-pulse 490ms ease-in-out;
+      }
+      .apple-tile:hover .stage-eq-bars span:nth-child(3n) { animation-delay: 70ms; }
+      .apple-tile:hover .stage-eq-bars span:nth-child(3n + 1) { animation-delay: 130ms; }
+      .apple-tile:hover .stage-automix path {
+        stroke-dasharray: 244;
+        animation: draw-mix 480ms ease-out;
+      }
+      .apple-tile:hover .vinyl-record { transform: rotate(100deg); }
+      .apple-tile:hover .sl-now span { color: white; }
+      .apple-tile:hover .stage-spec-item { transform: translateY(-3px); }
+      .stage-spec-item:nth-child(3) { transition-delay: 40ms; }
+      .stage-spec-item:nth-child(5) { transition-delay: 80ms; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #install *, .maintainer, .maintainer .apple-credit-link { transition: none; }
+      .maintainer:hover, .maintainer .apple-credit-link:hover, .apple-install-cta:hover { transform: none; }
+    }
+
+    @media (forced-colors: active) {
+      .step-check:checked + .apple-step-num::after { border-color: CanvasText; }
+      .feature-plus::before, .feature-plus::after { background: ButtonText; }
+      .apple-segmented [aria-selected="true"], .step-check:checked + .apple-step-num {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 24px 52px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      font-size: 0.82rem;
+      color: #8e8e93;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+    }
+
+    .footer-links a {
+      color: #a1a1a6;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #f5f5f7;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" aria-label="BitChord Home">
+        <img src="assets/bitchord-wordmark.png" alt="BitChord" width="1024" height="317" class="nav-wordmark" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#highlights" class="nav-secondary">Replay</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#credits" class="nav-secondary">Developers</a>
+        <a href="https://discord.gg/pDdKfrdHY6" target="_blank" rel="noopener" class="nav-secondary">Discord</a>
+      </nav>
+      <a href="https://github.com/K007-K/BitChord" class="nav-source" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        GitHub
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12l8-8M4 4h8v8"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- BitChord introduction and interactive lyrics -->
+    <section class="hero-top-section" aria-label="BitChord">
+      <div class="hero-ref-card">
+        <div aria-hidden="true" class="hero-mesh-wrap">
+          <div class="mesh-blob" style="width:820px;height:820px;left:-14%;top:-22%;background:radial-gradient(closest-side, rgb(74 42 6 / 0.95) 0%, rgb(74 42 6 / 0.7) 25%, rgb(74 42 6 / 0.38) 50%, rgb(74 42 6 / 0.12) 75%, rgb(74 42 6 / 0) 100%);animation:mesh-drift-a 26s ease-in-out infinite alternate"></div>
+          <div class="mesh-blob" style="width:720px;height:720px;left:56%;top:-12%;background:radial-gradient(closest-side, rgb(58 29 5 / 0.95) 0%, rgb(58 29 5 / 0.7) 25%, rgb(58 29 5 / 0.38) 50%, rgb(58 29 5 / 0.12) 75%, rgb(58 29 5 / 0) 100%);animation:mesh-drift-b 31s ease-in-out infinite alternate"></div>
+          <div class="mesh-blob" style="width:700px;height:700px;left:16%;top:40%;background:radial-gradient(closest-side, rgb(42 36 8 / 0.95) 0%, rgb(42 36 8 / 0.7) 25%, rgb(42 36 8 / 0.38) 50%, rgb(42 36 8 / 0.12) 75%, rgb(42 36 8 / 0) 100%);animation:mesh-drift-c 22s ease-in-out infinite alternate"></div>
+          <div class="mesh-blob" style="width:760px;height:760px;left:60%;top:46%;background:radial-gradient(closest-side, rgb(61 34 7 / 0.95) 0%, rgb(61 34 7 / 0.7) 25%, rgb(61 34 7 / 0.38) 50%, rgb(61 34 7 / 0.12) 75%, rgb(61 34 7 / 0) 100%);animation:mesh-drift-b 34s reverse ease-in-out infinite alternate"></div>
+          <div class="hero-vignette"></div>
+        </div>
+
+        <div class="hero-ref-grid">
+          <div class="hero-ref-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>BitChord iOS &middot; Open Source &middot; iOS 17+</span>
+            </div>
+
+            <h1>
+              <img src="assets/bitchord-wordmark.png" alt="" width="1024" height="317" decoding="async" class="hero-brand-wordmark" />
+              <span class="sr-only">BitChord — Open-Source YouTube Music Client for iOS</span>
+            </h1>
+
+            <p class="hero-tagline">Your music. Your way.</p>
+            <p class="hero-subtitle">
+              A native YouTube Music player for iPhone and iPad. Follow every word with synced lyrics, share a queue with friends, and stream lossless audio with add-ons.
+            </p>
+
+            <div class="hero-ref-actions">
+              <a id="hero-download-btn" href="https://github.com/K007-K/BitChord/releases/download/v1.8.1/BitChord-v1.8.1.ipa" target="_blank" rel="noopener" class="btn-ref-white">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                <span id="hero-download-label">Download IPA</span>
+              </a>
+              <a href="#install" class="btn-ref-glass">Install guide</a>
+              <a href="https://discord.gg/pDdKfrdHY6" target="_blank" rel="noopener" class="btn-ref-glass">Join Discord</a>
+              <a href="https://github.com/K007-K/BitChord" target="_blank" rel="noopener" class="btn-ref-glass btn-github-star" aria-label="Star BitChord on GitHub">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="star-icon">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>Star on GitHub</span>
+              </a>
+            </div>
+
+            <p class="hero-ref-meta-1" id="hero-release-meta">
+              <strong>v1.8.1</strong> &middot; Sideload IPA &middot; In-app updater included
+            </p>
+            <p class="hero-ref-meta-2">
+              iOS by <span style="white-space:nowrap"><strong>Karthik (K007&#8209;K)</strong></span> &middot; <span style="white-space:nowrap">Android by <strong>kushagrasinghx</strong></span>
+            </p>
+          </div>
+
+          <div class="hero-phone-clip">
+          <div class="hero-phone-scaler">
+            <div class="iphone-chassis" id="hero-phone-toggle" title="Click a lyric line to jump · Click anywhere else to pause or resume">
+              <div class="iphone-bezel">
+                <div class="iphone-screen">
+                  <div class="iphone-blur-bg" aria-hidden="true"></div>
+                  <div class="iphone-amber-glow" aria-hidden="true"></div>
+
+                  <div class="iphone-island" aria-hidden="true"></div>
+                  <div class="iphone-grabber" aria-hidden="true"></div>
+
+                  <div class="iphone-track-bar">
+                    <div class="iphone-track-left">
+                      <img class="iphone-cover" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/25/b4/5525b4ec-5854-7526-a2c9-df9d78fc89ec/885288108606.jpg/120x120bb.jpg" alt="Raga of Madness cover artwork" width="120" height="120" decoding="async" />
+                      <div class="iphone-track-meta">
+                        <div class="iphone-track-title">Raga of Madness</div>
+                        <div class="iphone-track-artist">Anirudh Ravichander &amp; Vishal Mishra</div>
+                      </div>
+                    </div>
+                    <div class="iphone-track-btns">
+                      <button type="button" class="iphone-circle-btn liked" id="hero-heart-btn" aria-label="Favorite song" aria-pressed="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                      </button>
+                      <a href="#install" class="iphone-circle-btn" aria-label="Install guide">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="iphone-lyrics-viewport">
+                    <div class="lyrics-track" id="lyrics-track">
+                      <div class="lyric-line past" data-idx="0">ப-நி, ச-நி, ப-நி-த-ப, ம-க-ச</div>
+                      <div class="lyric-line active" data-idx="1">Move to the rhythm of the beat-beat</div>
+                      <div class="lyric-line" data-idx="2">Move to the rhythm that-that'll dance all night</div>
+                      <div class="lyric-line" data-idx="3">ம-ச-ரி-க, ச-ரி, ரி-க, ச-ரி</div>
+                      <div class="lyric-line" data-idx="4">Move to the rhythm of the beat-beat</div>
+                      <div class="lyric-line" data-idx="5">Move to the rhythm that-that'll dance all night</div>
+                      <div class="lyric-line" data-idx="6">ப-நி, ச-நி, ப-நி-த-ப, ம-த-ப</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrations Strip (from bitchord.kushagrasingh.in) -->
+    <section aria-labelledby="integrations-title" class="integrations-section reveal">
+      <div class="text-center">
+        <h2 id="integrations-title" class="ref-section-heading">Plays nicely with everything you already use.</h2>
+        <p class="ref-section-sub">Scrobbling, Discord presence, Spotify Canvas, word-synced lyrics and translation, all built in.</p>
+      </div>
+      <ul class="integrations-list">
+        <li class="integrations-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"></path></svg>
+          <span>YouTube Music</span>
+        </li>
+        <li class="integrations-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>
+          <span>Spotify</span>
+        </li>
+        <li class="integrations-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg>
+          <span>Discord</span>
+        </li>
+        <li class="integrations-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.584 17.21l-.88-2.392s-1.43 1.594-3.573 1.594c-1.897 0-3.244-1.649-3.244-4.288 0-3.382 1.704-4.591 3.381-4.591 2.42 0 3.189 1.567 3.849 3.574l.88 2.749c.88 2.666 2.529 4.81 7.285 4.81 3.409 0 5.718-1.044 5.718-3.793 0-2.227-1.265-3.381-3.63-3.931l-1.758-.385c-1.21-.275-1.567-.77-1.567-1.595 0-.934.742-1.484 1.952-1.484 1.32 0 2.034.495 2.144 1.677l2.749-.33c-.22-2.474-1.924-3.492-4.729-3.492-2.474 0-4.893.935-4.893 3.932 0 1.87.907 3.051 3.189 3.601l1.87.44c1.402.33 1.869.907 1.869 1.704 0 1.017-.99 1.43-2.86 1.43-2.776 0-3.93-1.457-4.59-3.464l-.907-2.75c-1.155-3.573-2.997-4.893-6.653-4.893C2.144 5.333 0 7.89 0 12.233c0 4.18 2.144 6.434 5.993 6.434 3.106 0 4.591-1.457 4.591-1.457z"></path></svg>
+          <span>Last.fm</span>
+        </li>
+        <li class="integrations-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.4 1.35 2.5 6.5v11l8.9 5.15V1.35zm1.2 0v21.3l8.9-5.15v-11L12.6 1.35z"></path></svg>
+          <span>ListenBrainz</span>
+        </li>
+        <li class="integrations-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 18.5455v3.2727h3.2727c0-1.811-1.4618-3.2727-3.2727-3.2727zm0-4.3637v2.1818c3.011 0 5.4545 2.4437 5.4545 5.4546h2.1819c0-4.2218-3.4146-7.6364-7.6364-7.6364zm0-4.3636V12c5.4218 0 9.8182 4.3964 9.8182 9.8182H12c0-6.6327-5.3782-12-12-12zm21.8182-7.6364H2.1818C.9818 2.1818 0 3.1636 0 4.3636v3.2728h2.1818V4.3636h19.6364v15.2728h-7.6364v2.1818h7.6364c1.2 0 2.1818-.9818 2.1818-2.1818V4.3636c0-1.2-.9818-2.1818-2.1818-2.1818Z"></path></svg>
+          <span>Google Cast</span>
+        </li>
+        <li class="integrations-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-.6 0-1.11.32-1.39.8L.48 18.4a1.6 1.6 0 0 0 1.39 2.4h2l7.7-13.58.43-.77 8.13 14.35h2a1.6 1.6 0 0 0 1.39-2.4L13.39.8A1.6 1.6 0 0 0 12 0zm0 7.47l-9.07 16 .54.53L12 20.8l8.53 3.2.54-.53z"></path></svg>
+          <span>Android Auto</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Replay Showcase Box (matching reference website) -->
+    <section id="highlights" aria-labelledby="highlights-title" class="replay-section reveal">
+      <div class="replay-box">
+        <div class="replay-header">
+          <h2 id="highlights-title" class="ref-section-heading">Your year in music, in your pocket.</h2>
+          <p class="ref-section-sub">Replay counts every minute, song, artist and album you play, and deals it out as cards that are yours to keep and share.</p>
+        </div>
+
+        <ul class="replay-track" id="showcase-track">
+          <li style="scroll-snap-align:center;">
+            <a href="https://github.com/K007-K/BitChord/releases" target="_blank" rel="noopener noreferrer" aria-label="Minutes listened: 48,326, 3,912 Plays · 2026" class="replay-card">
+              <div aria-hidden="true" class="rc-mesh-bg">
+                <div class="rc-mesh-canvas" style="background-color:rgb(31, 31, 31);">
+                  <div class="rc-blob" style="left:36%;top:25%;background:radial-gradient(closest-side, rgba(148, 148, 148, 0.85), rgba(148, 148, 148, 0));"></div>
+                  <div class="rc-blob" style="left:77.9385%;top:31.9313%;background:radial-gradient(closest-side, rgba(148, 148, 148, 0.85), rgba(148, 148, 148, 0));"></div>
+                  <div class="rc-blob" style="left:59.5312%;top:64.1009%;background:radial-gradient(closest-side, rgba(71, 71, 71, 0.85), rgba(71, 71, 71, 0));"></div>
+                  <div class="rc-blob" style="left:31.0476%;top:84.255%;background:radial-gradient(closest-side, rgba(132, 132, 132, 0.85), rgba(132, 132, 132, 0));"></div>
+                </div>
+              </div>
+              <div aria-hidden="true" class="rc-vignette"></div>
+              <div aria-hidden="true" class="rc-spot"></div>
+              <span aria-hidden="true" class="rc-ring"></span>
+              <span aria-hidden="true" class="rc-border-glow"></span>
+              <div class="rc-inner">
+                <div class="rc-top">
+                  <p class="rc-eyebrow">Your listening experience</p>
+                  <svg viewBox="0 0 730 484" class="rc-wave" aria-hidden="true"><path d="M6.73729,316.937C20.201,294.159 49.6986,286.649 72.4033,300.174H72.4277C237.603,398.282 510.121,407.302 667.823,359.439C693.147,351.759 719.927,366.055 727.602,391.378C735.276,416.715 720.992,443.477 695.649,451.176C514.618,506.132 213.674,495.514 23.5058,382.622C0.678772,369.103 -6.78757,339.685 6.73729,316.937ZM77.8135,154.865C89.38,136.046 113.982,130.11 132.77,141.676C270.528,226.369 480.519,250.891 643.46,201.43C664.592,195.047 686.911,206.957 693.324,228.052C699.689,249.184 687.774,271.46 666.679,277.886C480.555,334.36 249.169,307.004 90.9707,209.79C72.1827,198.224 66.247,173.628 77.8135,154.865ZM140.542,15.3012C149.722,0.246392 169.428,-4.52761 184.482,4.71335C304.811,78.2128 456.29,94.8593 634.684,54.101C651.874,50.1843 669.01,60.9551 672.927,78.1518C676.862,95.3486 666.134,112.484 648.9,116.401C453.677,161.021 286.219,141.799 151.129,59.2417C136.074,50.0006 131.301,30.3561 140.542,15.3012Z"></path></svg>
+                </div>
+                <div class="rc-spacer-top"></div>
+                <p class="rc-stat">48,326</p>
+                <p class="rc-label">Minutes listened</p>
+                <div class="rc-spacer-mid"></div>
+                <div class="rc-bottom">
+                  <div class="rc-meta-left">
+                    <p class="rc-owner">BitChord listener</p>
+                    <p class="rc-sub">3,912 Plays &middot; 2026</p>
+                  </div>
+                  <div class="rc-meta-right">
+                    <p class="rc-member-kicker">Member<br />since</p>
+                    <p class="rc-member-date">04/25</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li style="scroll-snap-align:center;">
+            <a href="https://github.com/K007-K/BitChord/releases" target="_blank" rel="noopener noreferrer" aria-label="Top song: CENTERSTAGE, Don Toliver · 214 Plays" class="replay-card">
+              <div aria-hidden="true" class="rc-mesh-bg">
+                <div class="rc-mesh-canvas" style="background-color:rgb(31, 31, 31);">
+                  <div class="rc-blob" style="left:36%;top:25%;background:radial-gradient(closest-side, rgba(148, 148, 148, 0.85), rgba(148, 148, 148, 0));"></div>
+                  <div class="rc-blob" style="left:77.9385%;top:31.9313%;background:radial-gradient(closest-side, rgba(148, 148, 148, 0.85), rgba(148, 148, 148, 0));"></div>
+                  <div class="rc-blob" style="left:59.5312%;top:64.1009%;background:radial-gradient(closest-side, rgba(71, 71, 71, 0.85), rgba(71, 71, 71, 0));"></div>
+                  <div class="rc-blob" style="left:31.0476%;top:84.255%;background:radial-gradient(closest-side, rgba(132, 132, 132, 0.85), rgba(132, 132, 132, 0));"></div>
+                </div>
+              </div>
+              <div aria-hidden="true" class="rc-vignette"></div>
+              <div aria-hidden="true" class="rc-spot"></div>
+              <span aria-hidden="true" class="rc-ring"></span>
+              <span aria-hidden="true" class="rc-border-glow"></span>
+              <div class="rc-inner">
+                <div class="rc-top">
+                  <p class="rc-eyebrow">Your listening experience</p>
+                  <svg viewBox="0 0 730 484" class="rc-wave" aria-hidden="true"><path d="M6.73729,316.937C20.201,294.159 49.6986,286.649 72.4033,300.174H72.4277C237.603,398.282 510.121,407.302 667.823,359.439C693.147,351.759 719.927,366.055 727.602,391.378C735.276,416.715 720.992,443.477 695.649,451.176C514.618,506.132 213.674,495.514 23.5058,382.622C0.678772,369.103 -6.78757,339.685 6.73729,316.937ZM77.8135,154.865C89.38,136.046 113.982,130.11 132.77,141.676C270.528,226.369 480.519,250.891 643.46,201.43C664.592,195.047 686.911,206.957 693.324,228.052C699.689,249.184 687.774,271.46 666.679,277.886C480.555,334.36 249.169,307.004 90.9707,209.79C72.1827,198.224 66.247,173.628 77.8135,154.865ZM140.542,15.3012C149.722,0.246392 169.428,-4.52761 184.482,4.71335C304.811,78.2128 456.29,94.8593 634.684,54.101C651.874,50.1843 669.01,60.9551 672.927,78.1518C676.862,95.3486 666.134,112.484 648.9,116.401C453.677,161.021 286.219,141.799 151.129,59.2417C136.074,50.0006 131.301,30.3561 140.542,15.3012Z"></path></svg>
+                </div>
+                <div class="rc-spacer-top"></div>
+                <p class="rc-stat">CENTERSTAGE</p>
+                <p class="rc-label">Top song</p>
+                <div class="rc-spacer-mid"></div>
+                <div class="rc-bottom">
+                  <div class="rc-meta-left">
+                    <p class="rc-owner">BitChord listener</p>
+                    <p class="rc-sub">Don Toliver &middot; 214 Plays</p>
+                  </div>
+                  <div class="rc-meta-right">
+                    <p class="rc-member-kicker">Member<br />since</p>
+                    <p class="rc-member-date">04/25</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li style="scroll-snap-align:center;">
+            <a href="https://github.com/K007-K/BitChord/releases" target="_blank" rel="noopener noreferrer" aria-label="Top artist: Slayyyter, 3,672 min · 1,284 Plays" class="replay-card">
+              <div aria-hidden="true" class="rc-mesh-bg">
+                <div class="rc-mesh-canvas" style="background-color:rgb(10, 10, 52);">
+                  <div class="rc-blob" style="left:36%;top:25%;background:radial-gradient(closest-side, rgba(74, 74, 221, 0.85), rgba(74, 74, 221, 0));"></div>
+                  <div class="rc-blob" style="left:77.9385%;top:31.9313%;background:radial-gradient(closest-side, rgba(29, 87, 114, 0.85), rgba(29, 87, 114, 0));"></div>
+                  <div class="rc-blob" style="left:59.5312%;top:64.1009%;background:radial-gradient(closest-side, rgba(139, 83, 95, 0.85), rgba(139, 83, 95, 0));"></div>
+                  <div class="rc-blob" style="left:31.0476%;top:84.255%;background:radial-gradient(closest-side, rgba(51, 85, 96, 0.85), rgba(51, 85, 96, 0));"></div>
+                </div>
+              </div>
+              <div aria-hidden="true" class="rc-vignette"></div>
+              <div aria-hidden="true" class="rc-spot"></div>
+              <span aria-hidden="true" class="rc-ring"></span>
+              <span aria-hidden="true" class="rc-border-glow"></span>
+              <div class="rc-inner">
+                <div class="rc-top">
+                  <p class="rc-eyebrow">Your listening experience</p>
+                  <svg viewBox="0 0 730 484" class="rc-wave" aria-hidden="true"><path d="M6.73729,316.937C20.201,294.159 49.6986,286.649 72.4033,300.174H72.4277C237.603,398.282 510.121,407.302 667.823,359.439C693.147,351.759 719.927,366.055 727.602,391.378C735.276,416.715 720.992,443.477 695.649,451.176C514.618,506.132 213.674,495.514 23.5058,382.622C0.678772,369.103 -6.78757,339.685 6.73729,316.937ZM77.8135,154.865C89.38,136.046 113.982,130.11 132.77,141.676C270.528,226.369 480.519,250.891 643.46,201.43C664.592,195.047 686.911,206.957 693.324,228.052C699.689,249.184 687.774,271.46 666.679,277.886C480.555,334.36 249.169,307.004 90.9707,209.79C72.1827,198.224 66.247,173.628 77.8135,154.865ZM140.542,15.3012C149.722,0.246392 169.428,-4.52761 184.482,4.71335C304.811,78.2128 456.29,94.8593 634.684,54.101C651.874,50.1843 669.01,60.9551 672.927,78.1518C676.862,95.3486 666.134,112.484 648.9,116.401C453.677,161.021 286.219,141.799 151.129,59.2417C136.074,50.0006 131.301,30.3561 140.542,15.3012Z"></path></svg>
+                </div>
+                <div class="rc-spacer-top"></div>
+                <p class="rc-stat">Slayyyter</p>
+                <p class="rc-label">Top artist</p>
+                <div class="rc-spacer-mid"></div>
+                <div class="rc-bottom">
+                  <div class="rc-meta-left">
+                    <p class="rc-owner">BitChord listener</p>
+                    <p class="rc-sub">3,672 min &middot; 1,284 Plays</p>
+                  </div>
+                  <div class="rc-meta-right">
+                    <p class="rc-member-kicker">Member<br />since</p>
+                    <p class="rc-member-date">04/25</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li style="scroll-snap-align:center;">
+            <a href="https://github.com/K007-K/BitChord/releases" target="_blank" rel="noopener noreferrer" aria-label="Top album: Foreign Tongues, Loose Lips, The Rolling Stones · 1,904 min" class="replay-card">
+              <div aria-hidden="true" class="rc-mesh-bg">
+                <div class="rc-mesh-canvas" style="background-color:rgb(39, 39, 22);">
+                  <div class="rc-blob" style="left:36%;top:25%;background:radial-gradient(closest-side, rgba(91, 91, 52, 0.85), rgba(91, 91, 52, 0));"></div>
+                  <div class="rc-blob" style="left:77.9385%;top:31.9313%;background:radial-gradient(closest-side, rgba(77, 189, 66, 0.85), rgba(77, 189, 66, 0));"></div>
+                  <div class="rc-blob" style="left:59.5312%;top:64.1009%;background:radial-gradient(closest-side, rgba(57, 99, 44, 0.85), rgba(57, 99, 44, 0));"></div>
+                  <div class="rc-blob" style="left:31.0476%;top:84.255%;background:radial-gradient(closest-side, rgba(185, 140, 95, 0.85), rgba(185, 140, 95, 0));"></div>
+                </div>
+              </div>
+              <div aria-hidden="true" class="rc-vignette"></div>
+              <div aria-hidden="true" class="rc-spot"></div>
+              <span aria-hidden="true" class="rc-ring"></span>
+              <span aria-hidden="true" class="rc-border-glow"></span>
+              <div class="rc-inner">
+                <div class="rc-top">
+                  <p class="rc-eyebrow">Your listening experience</p>
+                  <svg viewBox="0 0 730 484" class="rc-wave" aria-hidden="true"><path d="M6.73729,316.937C20.201,294.159 49.6986,286.649 72.4033,300.174H72.4277C237.603,398.282 510.121,407.302 667.823,359.439C693.147,351.759 719.927,366.055 727.602,391.378C735.276,416.715 720.992,443.477 695.649,451.176C514.618,506.132 213.674,495.514 23.5058,382.622C0.678772,369.103 -6.78757,339.685 6.73729,316.937ZM77.8135,154.865C89.38,136.046 113.982,130.11 132.77,141.676C270.528,226.369 480.519,250.891 643.46,201.43C664.592,195.047 686.911,206.957 693.324,228.052C699.689,249.184 687.774,271.46 666.679,277.886C480.555,334.36 249.169,307.004 90.9707,209.79C72.1827,198.224 66.247,173.628 77.8135,154.865ZM140.542,15.3012C149.722,0.246392 169.428,-4.52761 184.482,4.71335C304.811,78.2128 456.29,94.8593 634.684,54.101C651.874,50.1843 669.01,60.9551 672.927,78.1518C676.862,95.3486 666.134,112.484 648.9,116.401C453.677,161.021 286.219,141.799 151.129,59.2417C136.074,50.0006 131.301,30.3561 140.542,15.3012Z"></path></svg>
+                </div>
+                <div class="rc-spacer-top"></div>
+                <p class="rc-stat">Foreign Tongues, Loose Lips</p>
+                <p class="rc-label">Top album</p>
+                <div class="rc-spacer-mid"></div>
+                <div class="rc-bottom">
+                  <div class="rc-meta-left">
+                    <p class="rc-owner">BitChord listener</p>
+                    <p class="rc-sub">The Rolling Stones &middot; 1,904 min</p>
+                  </div>
+                  <div class="rc-meta-right">
+                    <p class="rc-member-kicker">Member<br />since</p>
+                    <p class="rc-member-date">04/25</p>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </li>
+        </ul>
+
+        <div class="replay-arrows">
+          <button type="button" class="replay-arrow-btn" id="highlights-prev" aria-label="Previous Replay card">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="replay-arrow-btn" id="highlights-next" aria-label="Next Replay card">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section (Apple-style dark bento directly on pitch black) -->
+    <section id="features" aria-labelledby="features-title" class="apple-features">
+      <div class="apple-features-head reveal">
+        <h2 id="features-title" class="apple-features-title">Audio, reimagined for iPhone.</h2>
+        <p class="apple-features-sub">
+          Tune the sound, follow the lyrics, and share a queue across iPhone and Android.
+        </p>
+      </div>
+
+      <div class="apple-bento">
+        <article id="feature-lossless" class="apple-tile tile-span-7 reveal" style="--stagger: 0;">
+          <div>
+            <h3>
+              <button type="button" class="feature-toggle" aria-expanded="false" aria-controls="tip-lossless">
+                Hi-Res Lossless &amp; Spatial Audio<span class="feature-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p>
+              Stream lossless FLAC or Dolby Atmos mixes with add-ons from <a href="https://discord.gg/pDdKfrdHY6" target="_blank" rel="noopener" class="apple-inline-link">our Discord</a>. Set separate quality limits for Wi-Fi and mobile data.
+            </p>
+          </div>
+          <div class="feature-preview">
+            <div class="apple-stage stage-lossless" aria-hidden="true">
+              <div class="stage-eq-bars">
+                <span style="height:35%"></span>
+                <span style="height:64%"></span>
+                <span style="height:48%"></span>
+                <span style="height:88%"></span>
+                <span style="height:72%"></span>
+                <span style="height:100%"></span>
+                <span style="height:56%"></span>
+                <span style="height:82%"></span>
+                <span style="height:44%"></span>
+                <span style="height:68%"></span>
+                <span style="height:92%"></span>
+                <span style="height:54%"></span>
+                <span style="height:76%"></span>
+                <span style="height:40%"></span>
+                <span style="height:60%"></span>
+              </div>
+              <div class="stage-lossless-badge">
+                <strong>FLAC &middot; ALAC &middot; Dolby Atmos</strong>
+                <span>7-band parametric equalizer</span>
+              </div>
+            </div>
+            <div class="feature-tip" id="tip-lossless" aria-hidden="true">
+              <strong>Check the audio source</strong>
+              <p>Open Stats for Nerds in Now Playing to see the codec, bit depth, and sample rate for the current track.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="feature-together" class="apple-tile tile-span-5 reveal" style="--stagger: 1;">
+          <div>
+            <h3>
+              <button type="button" class="feature-toggle" aria-expanded="false" aria-controls="tip-together">
+                Listen Together<span class="feature-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p>
+              Invite friends with a link, room code, or QR code. Everyone hears the same track in sync.
+            </p>
+          </div>
+          <div class="feature-preview">
+            <div class="apple-stage stage-sync" aria-hidden="true">
+              <div class="stage-device-pair">
+                <span>iPhone</span>
+                <svg class="stage-connector" viewBox="0 0 124 32" fill="none" stroke="currentColor" stroke-linecap="round">
+                  <path d="M2 16h33m54 0h33" opacity=".5" stroke-dasharray="2 4"/>
+                  <path d="M38 14v4m6-8v12m6-16v20m6-14v8m6-18v28m6-21v14m6-17v20m6-15v10m6-7v4" stroke-width="3"/>
+                </svg>
+                <span>Android</span>
+              </div>
+              <span class="stage-caption"><span class="stage-live-dot"></span>Shared queue &middot; In sync</span>
+            </div>
+            <div class="feature-tip" id="tip-together" aria-hidden="true">
+              <strong>Invite a friend</strong>
+              <p>Share the room link with friends far away, or let someone nearby scan the QR code to join.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="feature-automix" class="apple-tile tile-span-4 reveal" style="--stagger: 2;">
+          <div>
+            <h3>
+              <button type="button" class="feature-toggle" aria-expanded="false" aria-controls="tip-automix">
+                AutoMix<span class="feature-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p>
+              AutoMix matches the beat as one track fades out and the next fades in.
+            </p>
+          </div>
+          <div class="feature-preview">
+            <div class="apple-stage stage-automix" aria-hidden="true">
+              <svg viewBox="0 0 240 40" fill="none">
+                <path d="M4 4C104 4 136 36 236 36" stroke="#c9adff" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M4 36C104 36 136 4 236 4" stroke="#8ccfed" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="120" cy="20" r="4" fill="white"/>
+              </svg>
+              <div class="stage-automix-meta">
+                <span>Fading out</span>
+                <span>Fading in</span>
+              </div>
+            </div>
+            <div class="feature-tip" id="tip-automix" aria-hidden="true">
+              <strong>Set the fade</strong>
+              <p>For a fixed transition, adjust crossfade from 0 to 12 seconds in playback settings.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="feature-lyrics" class="apple-tile tile-span-4 reveal" style="--stagger: 3;">
+          <div>
+            <h3>
+              <button type="button" class="feature-toggle" aria-expanded="false" aria-controls="tip-lyrics">
+                Synced Lyrics<span class="feature-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p>
+              Follow lyrics word by word, see translations inline, and share a favorite line as a card.
+            </p>
+          </div>
+          <div class="feature-preview">
+            <div class="apple-stage stage-lyrics" aria-hidden="true">
+              <span class="sl-dim">Hold the note</span>
+              <span class="sl-now">A little <span>longer</span></span>
+              <span class="sl-dim">And watch the words glow</span>
+            </div>
+            <div class="feature-tip" id="tip-lyrics" aria-hidden="true">
+              <strong>Fine-tune the timing</strong>
+              <p>If the words appear early or late, adjust the lyrics offset to line them up with the vocals.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="feature-widgets" class="apple-tile tile-span-4 reveal" style="--stagger: 4;">
+          <div>
+            <h3>
+              <button type="button" class="feature-toggle" aria-expanded="false" aria-controls="tip-widgets">
+                Widgets &amp; CarPlay<span class="feature-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p>
+              Choose Artwork, Glass, Vinyl, or Minimal widgets. Control playback from the Lock Screen, CarPlay, or Siri.
+            </p>
+          </div>
+          <div class="feature-preview">
+            <div class="apple-stage stage-widgets" aria-hidden="true">
+              <span class="vinyl-record"></span>
+              <div class="widget-track">
+                <strong>Raga of Madness</strong>
+                <svg width="88" height="16" viewBox="0 0 88 16" fill="currentColor">
+                  <path d="M2 2h2v12H2zm14 0v12L5 8zM40 1h3v14h-3zm6 0h3v14h-3zM72 2l11 6-11 6zm12 0h2v12h-2z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="feature-tip" id="tip-widgets" aria-hidden="true">
+              <strong>Try another style</strong>
+              <p>Choose Vinyl for a record sleeve or Glass for controls tinted by the album artwork.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="feature-library" class="apple-tile tile-span-6 reveal" style="--stagger: 5;">
+          <div>
+            <h3>
+              <button type="button" class="feature-toggle" aria-expanded="false" aria-controls="tip-library">
+                Offline &amp; Local Library<span class="feature-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p>
+              Choose Opus or AAC for YouTube downloads. Auto-sync liked songs and playlists, import from Files or stream via SMB or WebDAV.
+            </p>
+          </div>
+          <div class="feature-preview">
+            <div class="apple-stage stage-specs">
+              <div class="stage-spec-item">
+                <strong>Downloads</strong>
+                <span>Embedded lyrics &amp; art</span>
+              </div>
+              <span class="stage-spec-divider"></span>
+              <div class="stage-spec-item">
+                <strong>Files</strong>
+                <span>FLAC, ALAC, MP3, M4A</span>
+              </div>
+              <span class="stage-spec-divider"></span>
+              <div class="stage-spec-item">
+                <strong>Network</strong>
+                <span>SMB &amp; WebDAV</span>
+              </div>
+            </div>
+            <div class="feature-tip" id="tip-library" aria-hidden="true">
+              <strong>Listen offline</strong>
+              <p>Turn on Download animated Canvas in Settings &rarr; Downloads to save available animations with songs for offline playback.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="feature-backup" class="apple-tile tile-span-6 reveal" style="--stagger: 6;">
+          <div>
+            <h3>
+              <button type="button" class="feature-toggle" aria-expanded="false" aria-controls="tip-backup">
+                Google Drive Backup &amp; Updates<span class="feature-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <p>
+              Sync Replay, search history and settings in a hidden Google Drive folder. Back up downloaded songs separately in My Drive.
+            </p>
+          </div>
+          <div class="feature-preview">
+            <div class="apple-stage stage-specs">
+              <div class="stage-spec-item">
+                <strong>Google Drive</strong>
+                <span>Optional backup</span>
+              </div>
+              <span class="stage-spec-divider"></span>
+              <div class="stage-spec-item">
+                <strong>Check for updates</strong>
+                <span>Settings &rarr; Updates</span>
+              </div>
+              <span class="stage-spec-divider"></span>
+              <div class="stage-spec-item">
+                <strong>Latest IPA</strong>
+                <span>In-app download</span>
+              </div>
+            </div>
+            <div class="feature-tip" id="tip-backup" aria-hidden="true">
+              <strong>Check for a new release</strong>
+              <p>Open Settings → Updates → Check for Updates to download the latest IPA directly in BitChord.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="apple-extras-note reveal" style="--stagger: 7;">
+        Also built in: Discord Rich Presence &middot; Last.fm &amp; ListenBrainz scrobbling &middot; Spotify Canvas &middot; Share Extension &middot; 4 Alternate App Icons
+      </p>
+    </section>
+
+    <!-- How to Download & Install on iOS (Apple-style segmented card) -->
+    <section id="install" aria-labelledby="install-title" class="apple-install">
+      <div class="apple-install-head reveal">
+        <h2 id="install-title" class="apple-features-title">Install BitChord iOS in minutes.</h2>
+        <p class="apple-features-sub">
+          Choose a signing app to install BitChord on your iPhone or iPad.
+        </p>
+      </div>
+
+      <div class="apple-install-card reveal">
+        <div class="apple-install-bar">
+          <div class="apple-segmented" role="tablist" aria-label="iOS installation methods">
+            <button type="button" role="tab" id="tab-altstore" aria-controls="install-altstore" data-scheme="altstore" aria-selected="true">AltStore</button>
+            <button type="button" role="tab" id="tab-sidestore" aria-controls="install-sidestore" data-scheme="sidestore" aria-selected="false">SideStore</button>
+            <button type="button" role="tab" id="tab-flarestore" aria-controls="install-flarestore" aria-selected="false">FlareStore</button>
+            <button type="button" role="tab" id="tab-esign" aria-controls="install-esign" aria-selected="false">ESign</button>
+          </div>
+
+          <a id="install-download-btn" href="https://github.com/K007-K/BitChord/releases/download/v1.8.1/BitChord-v1.8.1.ipa" target="_blank" rel="noopener" class="apple-install-cta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+            </svg>
+            <span id="install-download-label">Download v1.8.1 IPA</span>
+          </a>
+        </div>
+
+        <div class="install-source" id="install-source">
+          <div class="install-source-info">
+            <strong>BitChord repository</strong>
+            <a id="source-url" href="apps.json">apps.json</a>
+            <span id="source-status" role="status"></span>
+          </div>
+          <a class="apple-install-cta" id="add-source" hidden></a>
+          <button type="button" class="apple-install-cta" id="copy-source">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+            </svg>
+            <span>Copy Repository URL</span>
+          </button>
+        </div>
+
+        <div class="install-progress">
+          <span>Check off each step as you go</span>
+          <span role="status" id="step-count">0 of 4</span>
+          <progress aria-label="Installation steps completed" max="4" value="0"></progress>
+        </div>
+
+        <div id="install-altstore" role="tabpanel" aria-labelledby="tab-altstore" tabindex="0">
+          <div class="apple-steps-grid">
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">1</span>
+                  <span>Set up AltStore Classic</span>
+                </label>
+              </h3>
+              <p>Use AltServer on your Mac or PC to install <strong>AltStore Classic</strong> on your device.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">2</span>
+                  <span>Add the source</span>
+                </label>
+              </h3>
+              <p>Tap <strong>Add to AltStore</strong> above and confirm. You can also paste the repository URL under <strong>Sources</strong>.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">3</span>
+                  <span>Install BitChord</span>
+                </label>
+              </h3>
+              <p>Open the BitChord source, select <strong>BitChord</strong> and tap <strong>Free</strong> to install it.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">4</span>
+                  <span>Keep it refreshed</span>
+                </label>
+              </h3>
+              <p>Use <strong>My Apps</strong> to check for updates and refresh BitChord before its signature expires.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="install-esign" role="tabpanel" aria-labelledby="tab-esign" hidden>
+          <div class="apple-steps-grid">
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">1</span>
+                  <span>Prepare ESign</span>
+                </label>
+              </h3>
+              <p>Install <strong>ESign</strong> on your iPhone and import your signing certificate files.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">2</span>
+                  <span>Download the IPA</span>
+                </label>
+              </h3>
+              <p>Save <code>BitChord.ipa</code> from <a href="https://github.com/K007-K/BitChord/releases" target="_blank" rel="noopener" class="apple-inline-link">GitHub Releases</a> directly to Files.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">3</span>
+                  <span>Sign in app</span>
+                </label>
+              </h3>
+              <p>Import the IPA into ESign, choose it under Apps, tap <strong>Signature</strong>, and sign with your certificate.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">4</span>
+                  <span>Update without a Mac</span>
+                </label>
+              </h3>
+              <p>Tap <strong>Install</strong> on-device. Future builds update right from Settings &rarr; Updates.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="install-sidestore" role="tabpanel" aria-labelledby="tab-sidestore" hidden>
+          <div class="apple-steps-grid">
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">1</span>
+                  <span>Install SideStore</span>
+                </label>
+              </h3>
+              <p>Finish the one-time SideStore setup with your pairing file and VPN active on iPhone.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">2</span>
+                  <span>Add the source</span>
+                </label>
+              </h3>
+              <p>Tap <strong>Add to SideStore</strong> above and confirm, or paste the repository URL in <strong>Sources</strong>.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">3</span>
+                  <span>Install BitChord</span>
+                </label>
+              </h3>
+              <p>With your SideStore VPN active, find <strong>BitChord</strong> in the new source and start the installation.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">4</span>
+                  <span>Refresh on-device</span>
+                </label>
+              </h3>
+              <p>Open <strong>My Apps</strong> to check for updates and refresh your signature on Wi-Fi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="install-flarestore" role="tabpanel" aria-labelledby="tab-flarestore" hidden>
+          <div class="apple-steps-grid">
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">1</span>
+                  <span>Set up FlareStore</span>
+                </label>
+              </h3>
+              <p>Open <strong>Settings &rarr; Certificates</strong> in FlareStore and make sure your signing certificate is available.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">2</span>
+                  <span>Add the repository</span>
+                </label>
+              </h3>
+              <p>Tap <strong>Copy Repository URL</strong> above. In FlareStore, add a repository and paste the URL.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">3</span>
+                  <span>Download BitChord</span>
+                </label>
+              </h3>
+              <p>Open the new repository, find <strong>BitChord</strong> and download the IPA to your library.</p>
+            </div>
+            <div class="apple-step">
+              <h3>
+                <label class="step-label">
+                  <input type="checkbox" class="sr-only step-check" autocomplete="off">
+                  <span class="apple-step-num" aria-hidden="true">4</span>
+                  <span>Sign and install</span>
+                </label>
+              </h3>
+              <p>In <strong>Library</strong>, select BitChord, tap <strong>Sign</strong>, then tap <strong>Install</strong> and confirm.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-install-foot">
+          <span>If prompted to trust your signing certificate, open <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> on your device.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original Developers & Karthik's Contributions -->
+    <section id="credits" aria-labelledby="credits-title" class="apple-credits">
+      <div class="apple-credits-head reveal">
+        <h2 id="credits-title" class="apple-features-title">Open source at heart.</h2>
+        <p class="apple-features-sub">
+          Maanya Patel (maanya145) created the initial iOS port of BitChord for Android. Pradeep Naru (pradeep-git-dev) contributed fixes for animated artwork.
+        </p>
+      </div>
+
+      <div class="apple-credits-grid">
+        <article class="apple-credit-card maintainer reveal" style="--stagger: 0;">
+          <div>
+            <p class="apple-credit-role">iOS Developer &amp; Maintainer</p>
+            <h3>Karthik (K007-K)</h3>
+          </div>
+          <ul class="apple-credit-list">
+            <li>Synced <a href="#feature-together">Listen Together</a> rooms across iOS and the latest Android builds</li>
+            <li>Built the in-app <a href="#feature-backup">Settings release updater</a> for Mac-free IPA updates</li>
+            <li>Integrated <a href="#feature-backup">Google Drive Backup</a>, <a href="#feature-widgets">iOS Widgets</a>, and <strong>Live Activities</strong></li>
+            <li>Maintains <a href="#install">iOS releases</a>, integrations, and this BitChord website</li>
+          </ul>
+          <a href="https://github.com/K007-K/BitChord" target="_blank" rel="noopener" class="apple-credit-link">View source and licenses <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="apple-credit-card reveal" style="--stagger: 1;">
+          <div>
+            <p class="apple-credit-role">Original Creator &middot; Android</p>
+            <h3>Kushagra Singh (kushagrasinghx)</h3>
+          </div>
+          <p>
+            Created BitChord for Android, designed the Listen Together party protocol and backend server, and established the core music streaming architecture.
+          </p>
+          <a href="https://github.com/kushagrasinghx/BitChord" target="_blank" rel="noopener" class="apple-credit-link">View kushagrasinghx/BitChord &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>iOS developer &amp; maintainer &middot; Karthik (K007-K) &middot; Copyright &copy; 2026 BitChord</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="https://github.com/K007-K/BitChord" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/K007-K/BitChord/releases" target="_blank" rel="noopener">iOS Releases</a>
+        <a href="https://discord.gg/pDdKfrdHY6" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/kushagrasinghx/BitChord" target="_blank" rel="noopener">Upstream Android</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Seamless Transparent Top Navbar until Scrolled
+    const topNav = document.querySelector('.nav');
+    const syncNavScroll = () => topNav && topNav.classList.toggle('scrolled', window.scrollY > 18);
+    window.addEventListener('scroll', syncNavScroll, { passive: true });
+    syncNavScroll();
+
+    // Feature previews and maintainer links
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('.feature-toggle').forEach((button) => {
+      const tip = document.getElementById(button.getAttribute('aria-controls'));
+      function setExpanded(expanded) {
+        button.setAttribute('aria-expanded', String(expanded));
+        tip.setAttribute('aria-hidden', String(!expanded));
+        if (expanded) button.setAttribute('aria-describedby', tip.id);
+        else button.removeAttribute('aria-describedby');
+      }
+      button.addEventListener('click', () => setExpanded(button.getAttribute('aria-expanded') !== 'true'));
+      button.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setExpanded(false);
+      });
+    });
+
+    const maintainer = document.querySelector('.maintainer');
+    maintainer.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || reduceMotion.matches) return;
+      const bounds = maintainer.getBoundingClientRect();
+      maintainer.style.setProperty('--light-x', `${event.clientX - bounds.left}px`);
+      maintainer.style.setProperty('--light-y', `${event.clientY - bounds.top}px`);
+    });
+
+    // Installation methods keep independent checklists for this page visit.
+    const installTablist = document.querySelector('#install [role="tablist"]');
+    const installTabs = Array.from(installTablist.querySelectorAll('[role="tab"]'));
+    const sourceRow = document.getElementById('install-source');
+    const sourceLink = document.getElementById('source-url');
+    const sourceStatus = document.getElementById('source-status');
+    const addSource = document.getElementById('add-source');
+    const sourceURL = new URL(sourceLink.getAttribute('href'), document.querySelector('link[rel="canonical"]').href);
+    sourceLink.textContent = sourceURL.href;
+    sourceLink.href = sourceURL.href;
+
+    const copyButton = document.getElementById('copy-source');
+    const copyLabel = copyButton.querySelector('span');
+    const copyDefault = copyLabel.textContent;
+    let copyTimer;
+    function resetCopyFeedback() {
+      clearTimeout(copyTimer);
+      copyButton.classList.remove('copied');
+      copyLabel.textContent = copyDefault;
+      sourceStatus.textContent = '';
+      sourceStatus.classList.remove('sr-only');
+    }
+
+    copyButton.addEventListener('click', async () => {
+      resetCopyFeedback();
+      try {
+        await navigator.clipboard.writeText(sourceURL.href);
+        copyButton.classList.add('copied');
+        copyLabel.textContent = 'Copied ✓';
+        sourceStatus.classList.add('sr-only');
+        sourceStatus.textContent = 'Repository URL copied.';
+        copyTimer = setTimeout(resetCopyFeedback, 2200);
+      } catch (error) {
+        console.error('Could not copy the repository URL', error);
+        sourceStatus.textContent = 'Press and hold the link above to copy it, or right-click and copy the link.';
+      }
+    });
+
+    const installCard = installTablist.closest('.apple-install-card');
+    const stepProgress = installCard.querySelector('progress');
+    const stepCount = document.getElementById('step-count');
+    function updateChecklist() {
+      const panel = installCard.querySelector('[role="tabpanel"]:not([hidden])');
+      const total = panel.querySelectorAll('.step-check').length;
+      const completed = panel.querySelectorAll('.step-check:checked').length;
+      stepProgress.max = total;
+      stepProgress.value = completed;
+      stepCount.textContent = `${completed} of ${total}`;
+    }
+    installCard.addEventListener('change', updateChecklist);
+
+    let heightAnimation;
+    function selectInstallTab(nextTab) {
+      const changed = nextTab.getAttribute('aria-selected') !== 'true';
+      const height = installCard.offsetHeight;
+      heightAnimation?.cancel();
+      const index = installTabs.indexOf(nextTab);
+      installTablist.style.setProperty('--tab-index', index);
+      installTablist.style.setProperty('--tab-col', index % 2);
+      installTablist.style.setProperty('--tab-row', Math.floor(index / 2));
+      installTabs.forEach((tab) => {
+        const selected = tab === nextTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        panel.hidden = !selected;
+        panel.tabIndex = selected ? 0 : -1;
+      });
+      resetCopyFeedback();
+      sourceRow.hidden = nextTab.id === 'tab-esign';
+      const scheme = nextTab.dataset.scheme;
+      addSource.hidden = !scheme;
+      if (scheme) {
+        const link = new URL(`${scheme}://source`);
+        link.searchParams.set('url', sourceURL.href);
+        addSource.href = link.href;
+        addSource.textContent = `Add to ${nextTab.textContent}`;
+      }
+      updateChecklist();
+      if (changed && !reduceMotion.matches && height !== installCard.offsetHeight) {
+        heightAnimation = installCard.animate(
+          [{ height: `${height}px` }, { height: `${installCard.offsetHeight}px` }],
+          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      }
+    }
+
+    selectInstallTab(installTablist.querySelector('[aria-selected="true"]'));
+    installTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectInstallTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % installTabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + installTabs.length) % installTabs.length;
+        else if (['ArrowUp', 'ArrowDown'].includes(e.key) && matchMedia('(max-width: 680px)').matches) nextIdx = (idx + 2) % installTabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = installTabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          installTabs[nextIdx].focus();
+          selectInstallTab(installTabs[nextIdx]);
+        }
+      });
+    });
+
+    // 3. Replay Carousel Arrows & Card Spotlight Hover
+    const showcaseTrack = document.getElementById('showcase-track');
+    const prevBtn = document.getElementById('highlights-prev');
+    const nextBtn = document.getElementById('highlights-next');
+
+    function syncReplayArrows() {
+      if (!showcaseTrack || !prevBtn || !nextBtn) return;
+      const maxScroll = Math.max(0, showcaseTrack.scrollWidth - showcaseTrack.clientWidth - 2);
+      prevBtn.disabled = showcaseTrack.scrollLeft <= 2;
+      nextBtn.disabled = showcaseTrack.scrollLeft >= maxScroll;
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      showcaseTrack?.scrollBy({ left: -312, behavior: 'smooth' });
+    });
+    nextBtn?.addEventListener('click', () => {
+      showcaseTrack?.scrollBy({ left: 312, behavior: 'smooth' });
+    });
+    showcaseTrack?.addEventListener('scroll', syncReplayArrows, { passive: true });
+    window.addEventListener('resize', syncReplayArrows, { passive: true });
+    syncReplayArrows();
+
+    document.querySelectorAll('.replay-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 4. Staggered Spring Scroll Reveal
+    const revealTargets = Array.from(document.querySelectorAll('.reveal'));
+    const revealScrolledTargets = () => {
+      const limit = window.innerHeight + 80;
+      for (const el of revealTargets) {
+        if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= limit) {
+          el.classList.add('is-visible');
+        }
+      }
+    };
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
+      );
+      revealTargets.forEach((el) => observer.observe(el));
+      window.addEventListener('scroll', revealScrolledTargets, { passive: true });
+      window.addEventListener('hashchange', () => setTimeout(revealScrolledTargets, 60));
+      revealScrolledTargets();
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
+    }
+  </script>
+  <script>
+    // 5. Interactive 2D Synced Lyrics Player
+    (() => {
+      const lyricsTrack = document.getElementById('lyrics-track');
+      const heroPhone = document.getElementById('hero-phone-toggle');
+      const heartBtn = document.getElementById('hero-heart-btn');
+      if (!lyricsTrack || !heroPhone) return;
+
+      const viewport = lyricsTrack.parentElement;
+      const clip = heroPhone.closest('.hero-phone-clip');
+      const lines = Array.from(lyricsTrack.querySelectorAll('.lyric-line'));
+      let currentIdx = 1;
+
+      // Split by visible characters so Tamil vowel signs stay with their base letters.
+      const lineDuration = 2500;
+      const glowDuration = 420;
+      const firstLetterLead = 60;
+      lyricsTrack.style.setProperty('--glow-duration', `${glowDuration}ms`);
+      const segmenter = typeof Intl.Segmenter === 'function'
+        ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+        : null;
+      function prepareLetters(line) {
+        const text = line.textContent;
+        const parts = segmenter
+          ? Array.from(segmenter.segment(text), part => part.segment)
+          : text.match(/\P{M}\p{M}*/gu);
+        const count = parts.filter(part => part.trim()).length;
+        // The last glow finishes at 2.5 seconds. Spaces keep their normal wrap points.
+        const interval = (lineDuration - glowDuration + firstLetterLead) / Math.max(1, count - 1);
+        const label = document.createElement('span');
+        label.className = 'sr-only';
+        label.textContent = text;
+        const visual = document.createElement('span');
+        visual.setAttribute('aria-hidden', 'true');
+        let index = 0;
+        for (const part of parts) {
+          if (!part.trim()) {
+            visual.append(part);
+            continue;
+          }
+          const letter = document.createElement('span');
+          letter.className = 'lyric-letter';
+          letter.textContent = part;
+          letter.style.setProperty('--delay', `${index++ * interval - firstLetterLead}ms`);
+          visual.append(letter);
+        }
+        line.replaceChildren(label, visual);
+      }
+
+      function renderLyrics() {
+        lines.forEach((el, idx) => {
+          el.classList.remove('active', 'past', 'far');
+          if (idx < currentIdx) el.classList.add('past');
+          if (idx === currentIdx) el.classList.add('active');
+          if (idx >= currentIdx + 3) el.classList.add('far');
+        });
+        const target = lines[currentIdx];
+        if (!target) return;
+        // Keep the last line above the crop without scrolling the rest of the phone blank.
+        const rect = viewport.getBoundingClientRect();
+        const scale = rect.height / viewport.offsetHeight;
+        const visibleHeight = Math.min(rect.bottom, clip.getBoundingClientRect().bottom) - rect.top;
+        const maxOffset = lyricsTrack.offsetHeight + lyricsTrack.offsetTop + 16 - visibleHeight / scale;
+        const offset = Math.max(0, Math.min(target.offsetTop - 52, maxOffset));
+        lyricsTrack.style.transform = `translate3d(0, -${offset}px, 0)`;
+      }
+
+      lines.forEach((el, idx) => {
+        prepareLetters(el);
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (idx === currentIdx) {
+            for (const animation of el.getAnimations({ subtree: true })) {
+              if (animation.animationName === 'lyric-glow') animation.currentTime = 0;
+            }
+            return;
+          }
+          currentIdx = idx;
+          renderLyrics();
+        });
+      });
+
+      heroPhone.addEventListener('click', (e) => {
+        if (e.target.closest('button, a, .lyric-line')) return;
+        lyricsTrack.classList.toggle('paused');
+      });
+
+      heartBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        heartBtn.setAttribute('aria-pressed', heartBtn.classList.toggle('liked'));
+      });
+
+      // Let the final character advance the preview so pausing also freezes the line clock.
+      lyricsTrack.addEventListener('animationend', (event) => {
+        if (event.animationName !== 'lyric-glow' || event.target.nextElementSibling) return;
+        if (!lines[currentIdx].contains(event.target)) return;
+        currentIdx = (currentIdx + 1) % lines.length || 1;
+        renderLyrics();
+      });
+
+      renderLyrics();
+      window.addEventListener('resize', renderLyrics, { passive: true });
+      document.fonts.ready.then(renderLyrics);
+
+      // Hydrate latest K007-K/BitChord IPA release label
+      (async () => {
+        try {
+          const relRes = await fetch('https://api.github.com/repos/K007-K/BitChord/releases/latest');
+          if (!relRes.ok) return;
+          const rel = await relRes.json();
+          const tag = rel.tag_name || 'v1.8.1';
+          const ipa = (rel.assets || []).find((a) => a.name && a.name.toLowerCase().endsWith('.ipa'));
+          const dlUrl = ipa ? ipa.browser_download_url : rel.html_url;
+          const sizeMB = ipa && ipa.size ? `${(ipa.size / 1048576).toFixed(1)} MiB · Sideload IPA` : 'Sideload IPA';
+          const btn = document.getElementById('hero-download-btn');
+          const lbl = document.getElementById('hero-download-label');
+          const meta = document.getElementById('hero-release-meta');
+          const installBtn = document.getElementById('install-download-btn');
+          const installLbl = document.getElementById('install-download-label');
+          if (btn) btn.href = dlUrl;
+          if (lbl) lbl.textContent = ipa ? 'Download IPA' : 'View release';
+          if (meta) {
+            const version = document.createElement('strong');
+            version.textContent = tag;
+            meta.replaceChildren(version, ipa ? ` · ${sizeMB} · In-app updater included` : ' · Release notes');
+          }
+          if (installBtn) installBtn.href = dlUrl;
+          if (installLbl) installLbl.textContent = ipa ? `Download ${tag} IPA` : `View ${tag} release`;
+        } catch (err) {
+          console.error('GitHub release hydration failed:', err);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

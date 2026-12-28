@@ -1,0 +1,436 @@
+import Foundation
+import BitChordCore
+
+// Ports data/sources/AddonSource.kt. iOS difference: where Android declared a DASH transport to
+// ExoPlayer, this converts the manifest (``DashToHLS``), because AVPlayer can't play DASH.
+
+/// A ``MusicSource`` backed by one addon server the user pointed at.
+///
+/// The config's `baseUrl` is the addon's own URL, token and all. This class is the translation
+/// between what the addon says and what the rest of the app understands. One addon is one
+/// catalogue and one search; a user wanting two catalogues adds two addons.
+public final class AddonSource: MusicSource, @unchecked Sendable {
+    public let config: SourceConfig?
+    private let sourceConfig: SourceConfig
+    private let originalClient: AddonClient
+    private let renewal: AddonRenewal?
+    private var client: AddonClient { renewal?.active.value ?? originalClient }
+    private let environment: SourceEnvironment
+
+    public var configId: String { sourceConfig.id }
+    public var kind: SourceKind { sourceConfig.kind }
+    public var displayName: String { sourceConfig.displayName }
+
+    /// Rows this addon recently handed over, by their own id: their claimed runtime (checked before
+    /// a substitute is cut into a playing track) and their own `streamURL` (the fallback when
+    /// `/stream` has nothing). Bounded and cleared wholesale: a miss costs metadata, not a track.
+    private let rowsLock = NSLock()
+    /// When a search or stream call last failed outright (not a miss). See ``lastFailure``.
+    private var failedAt: Date?
+
+    public var lastFailure: Date? { rowsLock.withLock { failedAt } }
+    public var restingUntil: Date? { client.restingUntil }
+    public func forgetTrouble() { client.forgetTrouble() }
+    public func hasKeptLink(for trackId: String, tier: StreamRequest.Tier) async -> Bool {
+        await client.hasKeptLink(for: trackId, tier: ModuleSource.tierName(tier))
+    }
+
+    /// For the Test button: asks even an add-on that said to leave it alone. Its answer stands: one
+    /// that is still full says so again, and rests again.
+    func askAnyway() { client.askAnyway() }
+
+    private func noteFailure() { rowsLock.withLock { failedAt = Date() } }
+    private weak var rowClient: AddonClient?
+    private var rows: [String: AddonTrack] = [:]
+    private var rowOrder: [String] = []
+    private var cachedAllowDownloads = true
+    private var loggedAuthSkip = false
+    private static let maxRows = 256
+
+    public var allowsDownloads: Bool {
+        rowsLock.withLock { cachedAllowDownloads }
+    }
+
+    public convenience init(config: SourceConfig, environment: SourceEnvironment) {
+        self.init(config: config, environment: environment, renewal: config.renewalID.map(AddonRenewal.init(id:)))
+    }
+
+    init(config: SourceConfig, environment: SourceEnvironment, renewal: AddonRenewal?) {
+        self.renewal = renewal
+        self.config = config
+        sourceConfig = config
+        self.environment = environment
+        originalClient = AddonClient(baseUrl: config.baseUrl, session: environment.session, sourceID: config.id,
+                                     remembers: environment.remembersAddons, atmosWanted: {
+            await environment.atmosWanted()
+        })
+    }
+
+    private func call<T: Sendable>(
+        _ action: @Sendable (AddonClient, AddonManifest?) async -> Result<T, Error>
+    ) async -> Result<T, Error> {
+        guard let renewal else { return await action(originalClient, nil) }
+        return await renewal.run(sourceID: configId, environment: environment) { client in
+            // Settings normally tolerate a missing manifest. Never swallow an expired lease
+            // or an app verification challenge while deriving those settings.
+            switch await client.manifest() {
+            case .success(let manifest):
+                self.rowsLock.withLock { self.cachedAllowDownloads = manifest.allowDownloads }
+                return await action(client, manifest)
+            case .failure(let error):
+                if error is AddonRenewal.Refusal || error as? AddonError == .verificationRequired || error is CancellationError {
+                    return .failure(error)
+                }
+                return await action(client, nil)
+            }
+        }
+    }
+
+    // MARK: Health
+
+    /// Whether this addon is there and usable. The manifest answers reachable, well formed and
+    /// searchable at once; ``AddonError/rejected(_:)`` is a rejection, anything else is a bad
+    /// minute. No readable manifest is not no addon: one that answers a search is healthy, and says
+    /// which kind of working it is.
+    public func health() async -> SourceHealth {
+        if sourceConfig.baseUrl.nonBlank == nil { return .rejected("An addon URL is required") }
+        client.clearAuthRejection()
+        // The listener is looking at it: ask now, whatever it did for the last songs.
+        client.forgetTrouble()
+        rowsLock.withLock { loggedAuthSkip = false }
+        if renewal != nil {
+            let result: Result<AddonManifest?, Error> = await call { client, manifest in
+                return await client.probeSearch().map { _ in manifest }
+            }
+            switch result {
+            case .success(let manifest):
+                rowsLock.withLock { cachedAllowDownloads = manifest?.allowDownloads ?? true }
+                return .ok(detail: manifest?.displayName.nonBlank)
+            case .failure(AddonError.verificationRequired): return .verificationRequired
+            case .failure(let failure as AddonAddress.Failure): return .addressBlocked(failure)
+            case .failure(AddonError.rejected(let reason)): return .rejected(reason)
+            case .failure(let error): return .unreachable(error.localizedDescription)
+            }
+        }
+        switch await client.manifest() {
+        case .success(let manifest):
+            rowsLock.withLock {
+                cachedAllowDownloads = manifest.allowDownloads
+            }
+            if manifest.bitchordAuth, case .failure(let probeError) = await client.probeSearch() {
+                if let failure = probeError as? AddonAddress.Failure { return .addressBlocked(failure) }
+                if case AddonError.verificationRequired = probeError { return .verificationRequired }
+                if case AddonError.rejected(let probeReason) = probeError {
+                    return .rejected(probeReason)
+                }
+                let reason = probeError.localizedDescription.nonBlank ?? "Could not reach the addon"
+                return .unreachable(reason)
+            }
+            if client.learnedAuthRejection { return .verificationRequired }
+            let parts = [manifest.displayName.nonBlank, manifest.version.nonBlank.map { "v\($0)" }].compactMap { $0 }
+            return .ok(detail: parts.isEmpty ? nil : parts.joined(separator: " "))
+        case .failure(let failure):
+            if let blocked = failure as? AddonAddress.Failure { return .addressBlocked(blocked) }
+            if case AddonError.verificationRequired = failure { return .verificationRequired }
+            let probe = await client.probeSearch()
+            if case .success = probe {
+                SourcesLog.d("\(displayName): no manifest, but search answers")
+                return .ok(detail: "No manifest · search works")
+            }
+            if case .failure(let blocked as AddonAddress.Failure) = probe { return .addressBlocked(blocked) }
+            if case .failure(AddonError.verificationRequired) = probe { return .verificationRequired }
+            let reason = failure.localizedDescription.nonBlank ?? "Could not reach the addon"
+            if case AddonError.rejected = failure { return .rejected(reason) }
+            SourcesLog.w("addon unreachable for \(displayName): \(reason)")
+            return .unreachable(reason)
+        }
+    }
+
+    /// What the addon calls itself, or nil. The Sources screen stores it as the row's label ("Unified
+    /// · Quality First" rather than a hostname). Free after ``health()``: the manifest is cached.
+    public func manifestName() async -> String? {
+        let result: Result<AddonManifest, Error>
+        if let renewal {
+            result = await renewal.run(sourceID: configId, environment: environment) { await $0.manifest() }
+        } else {
+            result = await originalClient.manifest()
+        }
+        guard case .success(let manifest) = result else { return nil }
+        rowsLock.withLock {
+            cachedAllowDownloads = manifest.allowDownloads
+        }
+        return manifest.displayName.nonBlank
+    }
+
+    // MARK: Search
+
+    /// One request, one catalogue, in the order the addon returned it. `waitForAll` means nothing
+    /// here (one HTTP round trip). The tier is the stream's when a stream is what this is for, and
+    /// lossless for the search box.
+    public func search(_ query: String, limit: Int, waitForAll: Bool, tier: StreamRequest.Tier?) async throws -> [Song] {
+        try await search(query, limit: limit, waitForAll: waitForAll, tier: tier, target: nil)
+    }
+
+    public func search(
+        _ query: String,
+        limit: Int,
+        waitForAll: Bool,
+        tier: StreamRequest.Tier?,
+        target: TrackMatcher.Target?
+    ) async throws -> [Song] {
+        switch await searchOutcome(query, limit: limit, waitForAll: waitForAll, tier: tier, target: target) {
+        case .success(let songs):
+            return songs
+        case .failure(let failure):
+            if failure is CancellationError { throw failure }
+            noteFailure()
+            // Only a miss is worth a broader query. Anything else is the server's trouble, and the
+            // resolver goes on to the next source (K007-K/BitChord 74f774ae); the search box still
+            // makes do with nothing.
+            if target != nil, failure as? AddonError != .notFound { throw failure }
+            SourcesLog.w("\(displayName): search failed — \(failure.localizedDescription)")
+            return []
+        }
+    }
+
+    /// Searches this addon and preserves any transport or authorization failure for callers that need
+    /// to surface why no tracks came back instead of treating failures as an empty catalogue.
+    public func searchOutcome(
+        _ query: String,
+        limit: Int,
+        waitForAll: Bool = true,
+        tier: StreamRequest.Tier? = nil,
+        target: TrackMatcher.Target? = nil
+    ) async -> Result<[Song], Error> {
+        if query.nonBlank == nil { return .success([]) }
+        if isAuthBlocked() { return .failure(AddonError.verificationRequired) }
+        let tierName = tier.map(ModuleSource.tierName) ?? AddonClient.tierLossless
+        let tracks: [AddonTrack]
+        let origin: AddonClient
+        switch await call({ client, _ in
+            await client.search(query, tier: tierName, title: target?.title ?? "", artist: target?.artist ?? "")
+                .map { ($0, client) }
+        }) {
+        case .success(let found):
+            (tracks, origin) = found
+        case .failure(let failure):
+            return .failure(failure)
+        }
+        let kept = tracks.filter { $0.id.nonBlank != nil && $0.title.nonBlank != nil }.prefix(max(limit, 0))
+        remember(Array(kept), from: origin)
+        return .success(kept.map { track in
+            Song(
+                videoId: SourceRegistry.trackKey(configId: configId, trackId: track.id),
+                title: track.title,
+                artist: track.artist,
+                thumbnailUrl: track.artwork,
+                durationText: track.durationSec.map(TrackMatcher.durationText),
+                albumName: track.album.nonBlank,
+                // Atmos is read before the tier label and not from it: Tidal publishes immersive
+                // rows as `audioQuality: LOW`.
+                sourceQuality: track.isDolbyAtmos ? SourceQuality.immersive : ModuleSource.sourceQuality("\(track.audioQuality) \(track.format)")
+            )
+        })
+    }
+
+    // MARK: Stream
+
+    public func stream(trackId: String, tier: StreamRequest.Tier) async throws -> ResolvedStream? {
+        if isAuthBlocked() { return nil }
+        let tierName = ModuleSource.tierName(tier)
+        let answer: AddonStream
+        switch await call({ client, _ in await client.stream(trackId, tier: tierName) }) {
+        case .success(let found):
+            answer = found
+        case .failure(let failure):
+            if failure is CancellationError { throw failure }
+            // A 404 is the addon saying it does not hold this recording: a miss, no log line.
+            if (failure as? AddonError) != .notFound {
+                noteFailure()
+                SourcesLog.w("\(displayName): stream failed for \(trackId) — \(failure.localizedDescription)")
+            }
+            if renewal == nil || failure as? AddonError == .notFound,
+               let fallback = try await fromRow(trackId, tierName) { return fallback }
+            if failure as? AddonError == .rateLimited { throw failure }
+            return nil
+        }
+        guard let url = answer.url.nonBlank else {
+            // It answered, and has nothing for this one. Its own words when it gave any: some are a
+            // backend that came up empty, others a credential to set on the addon's setup page.
+            let why = answer.error?.nonBlank.map { " — \($0)" } ?? ""
+            SourcesLog.w("\(displayName): no stream for \(trackId)\(why)")
+            return try await fromRow(trackId, tierName)
+        }
+        return try await openable(url, answer, trackId: trackId, tierName: tierName)
+    }
+
+    /// The stream the search row carried, when `/stream` had nothing. Not used in place of the call
+    /// (the row's URL comes with none of the routing metadata) but worth having as a fallback: an
+    /// addon serving permanent direct links may treat `/stream` as optional.
+    private func fromRow(_ trackId: String, _ tierName: String) async throws -> ResolvedStream? {
+        guard let row = rowsLock.withLock({ rowClient === client ? rows[trackId] : nil }), let url = row.streamURL?.nonBlank else { return nil }
+        SourcesLog.d("\(displayName): using the search row's own URL for \(trackId)")
+        return try await openable(url, AddonStream(url: url, format: row.format), trackId: trackId, tierName: tierName)
+    }
+
+    /// Everything between a URL the addon named and one the player may open. Three refusals —
+    /// unopenable, encrypted, immersive where it can't play — then the transport: HLS is passed on
+    /// typed, DASH is converted.
+    private func openable(_ url: String, _ answer: AddonStream, trackId: String, tierName: String) async throws -> ResolvedStream? {
+        if ModuleSource.malformed(url) {
+            SourcesLog.w("\(displayName): malformed URL for \(trackId); skipping it")
+            return nil
+        }
+        if answer.isEncrypted {
+            SourcesLog.w("\(displayName): \(trackId) came back encrypted, which BitChord never asked for — passing")
+            return nil
+        }
+        let format = Self.format(of: answer, url: url, tierName: tierName)
+        let playsAtmos = environment.deviceCodecs.playsDolbyAtmos
+        let atmosAllowed = playsAtmos ? await environment.dolbyAtmosEnabled() : false
+        if ModuleSource.unplayable(format, atmosAllowed: atmosAllowed) {
+            let why = playsAtmos ? "which is switched off in Settings" : "which this device has no decoder for"
+            SourcesLog.w("\(displayName): answered a \(tierName) request with \(format.summary), \(why) — passing")
+            return nil
+        }
+        guard let streamURL = URL(string: url) else { return nil }
+        let row = rowsLock.withLock { rowClient === client ? rows[trackId] : nil }
+        var stream = ResolvedStream(
+            url: streamURL,
+            origin: .addon,
+            mimeType: answer.mimeType?.nonBlank,
+            format: format,
+            durationSeconds: row?.durationSec,
+            sourceConfigId: configId
+        )
+
+        // Said out loud rather than left to be sniffed: an addon serving HLS from an extensionless
+        // path (the reference addon does, at `/dash/{id}`) is the shape that fails as an unreadable
+        // container.
+        let transport = answer.transport
+            ?? (DashToHLS.looksLikeDash(url: url, mimeType: answer.mimeType) ? .dash : nil)
+        switch transport {
+        case .hls:
+            stream.mimeType = AddonTransport.hls.mimeType
+        case .dash:
+            guard let converted = await DashToHLS.playable(stream, environment: environment, atmosAllowed: atmosAllowed, label: "\(displayName) \(trackId)") else {
+                return nil
+            }
+            stream = converted
+        case nil:
+            break
+        }
+        let spares = answer.urls.filter { $0 != url && !ModuleSource.malformed($0) }.prefix(Self.mostSpares).compactMap { URL(string: $0) }
+        if transport == nil, !spares.isEmpty { stream.spareURLs = Array(spares) }
+        // A stream response describes the actual rendition and supersedes its search row.
+        stream.isrc = ResolvedStream.recordingCode(answer.isrc ?? row?.isrc)
+        return stream
+    }
+
+    /// What is really on the end of the URL, from what the addon said, most trustworthy first:
+    /// a stated codec; a container that names its codec; a mime type; an Atmos or lossless label;
+    /// last the URL's extension — the guess that catches a server that walked down to `.128.mp3`.
+    /// Nil when nothing knows: "unknown" is information, and "no" when it doesn't know is not.
+    static func format(of answer: AddonStream, url: String, tierName: String) -> StreamFormat {
+        let mimeCodec = answer.mimeType.map { $0.afterLast("/").before(";").trimmingCharacters(in: .whitespaces).lowercased() }
+        let codec: String?
+        if let stated = answer.statedCodec, audioCodecs.contains(stated) {
+            codec = stated
+        } else if let container = answer.statedContainer, selfDescribingContainers.contains(container) {
+            codec = container
+        } else if let mimeCodec, audioCodecs.contains(mimeCodec) {
+            codec = mimeCodec
+        } else if answer.isDolbyAtmos {
+            codec = "eac3-joc"
+        } else if ModuleSource.qualityTier(answer.qualityText) == ModuleSource.lossless {
+            codec = "flac"
+        } else {
+            let ext = url.before("?").afterLast(".").lowercased()
+            codec = audioCodecs.contains(ext) ? ext : nil
+        }
+        // The tier's published meaning, last and only for the lossy rungs: "HIGH" is a statement of
+        // 320, and the number is what says "this is not what you asked for".
+        let fallbackKbps: Int?
+        switch tierName {
+        case AddonClient.tierHigh: fallbackKbps = 320
+        case AddonClient.tierLow: fallbackKbps = 128
+        default: fallbackKbps = nil
+        }
+        return StreamFormat(
+            codec: codec,
+            kbps: answer.kbps ?? fallbackKbps,
+            sampleRateHz: answer.sampleRateHz,
+            bitDepth: answer.bits
+        )
+    }
+
+    // MARK: Lifecycle
+
+    /// Dropped along with the source it belongs to.
+    public func release() {
+        rowsLock.withLock {
+            rows.removeAll()
+            rowOrder.removeAll()
+            cachedAllowDownloads = true
+            loggedAuthSkip = false
+        }
+        let client = client
+        Task { [renewal] in
+            await renewal?.stop()
+            await client.clear()
+        }
+    }
+
+    public func clearCompletedTrackCalls() async {
+        rowsLock.withLock { loggedAuthSkip = false }
+        await client.clearCompletedTrackCalls()
+    }
+
+    private func isAuthBlocked() -> Bool {
+        guard client.learnedAuthRejection else { return false }
+        let shouldLog = rowsLock.withLock { () -> Bool in
+            guard !loggedAuthSkip else { return false }
+            loggedAuthSkip = true
+            return true
+        }
+        if shouldLog {
+            SourcesLog.w("\(displayName): skipped — \(AddonClient.bitChordAuthUnsupportedReason)")
+        }
+        return true
+    }
+
+    private func remember(_ tracks: [AddonTrack], from origin: AddonClient) {
+        rowsLock.withLock {
+            guard origin === client else { return }
+            if rowClient !== origin {
+                rows.removeAll()
+                rowOrder.removeAll()
+                rowClient = origin
+            }
+            for track in tracks {
+                if rows.updateValue(track, forKey: track.id) == nil { rowOrder.append(track.id) }
+            }
+            if rows.count > Self.maxRows {
+                let excess = rows.count - Self.maxRows
+                for id in rowOrder.prefix(excess) { rows[id] = nil }
+                rowOrder.removeFirst(excess)
+            }
+        }
+    }
+
+    /// How many of an addon's other servers are tried for one song.
+    static let mostSpares = 3
+
+    /// Containers that name their own codec. `mp4` and `ogg` hold several things and say nothing.
+    private static let selfDescribingContainers: Set<String> = ["flac", "wav", "mp3", "aiff"]
+
+    /// What may be believed as a codec. `mp4` is here on purpose: a live addon's JioSaavn backend
+    /// answers `{"format": "mp4", "quality": "320kbps"}`, and with `mp4` unrecognised the codec came
+    /// back nil — "unknown" rather than "not lossless", which kept a 320 kbps AAC in contention
+    /// against a FLAC. The underscore spelling `eac3_joc` is deliberately absent: returned verbatim
+    /// it would miss ``StreamFormat/isDolbyAtmos``; the free-text path maps it to `eac3-joc`.
+    private static let audioCodecs: Set<String> = [
+        "flac", "alac", "wav", "aiff", "mp3", "aac", "he-aac", "m4a", "mp4",
+        "ogg", "opus", "vorbis", "webm", "eac3-joc", "ec3-joc",
+    ]
+}

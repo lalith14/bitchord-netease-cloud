@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bitchord-ios.vercel.app/sitemap.xml
